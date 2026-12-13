@@ -12,6 +12,51 @@
   scroll-behavior: smooth;
 }
 
+/* Keep anchor targets clear of the sticky navbar */
+section[id],
+main[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Skip link: hidden until focused via keyboard */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: #991b1b;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+  transition: transform 150ms ease-out;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Consistent focus ring for every interactive element */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid #b91c1c;
+  outline-offset: 2px;
+}
+
+/* main is focused via the skip link, so it needs no ring */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 8px;

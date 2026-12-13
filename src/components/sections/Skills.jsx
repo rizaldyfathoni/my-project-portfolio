@@ -1,117 +1,178 @@
+import { useContext } from "react";
+import { AppContext } from "../../context/AppContext.js";
 import { BiLogoTypescript } from "react-icons/bi";
 import { CgVercel } from "react-icons/cg";
 import { DiBitbucket, DiGithubAlt } from "react-icons/di";
 import { FaFigma, FaNodeJs, FaNpm } from "react-icons/fa";
 import { FaCss3Alt, FaGitAlt, FaGitlab, FaHtml5, FaReact, FaLaravel, FaJira } from "react-icons/fa6";
 import { IoLogoJavascript } from "react-icons/io";
-import { SiEslint, SiJest, SiPostman, SiTailwindcss, SiVisualstudiocode, SiWebpack, SiCypress, SiStyledcomponents, SiPrettier } from "react-icons/si";
+import {
+  SiEslint,
+  SiJest,
+  SiPostman,
+  SiTailwindcss,
+  SiVisualstudiocode,
+  SiWebpack,
+  SiCypress,
+  SiStyledcomponents,
+  SiPrettier,
+  SiKotlin,
+  SiJetpackcompose,
+  SiAndroidstudio,
+  SiFirebase,
+  SiOpenai,
+} from "react-icons/si";
+
+// ============ SKILL GROUPS ============
+// To add a skill, drop one object into the matching group.
+// `icon` may be null when there is no suitable icon.
+// `labelKey` points at the translation dictionary, so group headers
+// switch language together with the rest of the page.
+const skillGroups = [
+  {
+    labelKey: "skills.groupFrontend",
+    skills: [
+      { name: "HTML", icon: FaHtml5 },
+      { name: "CSS", icon: FaCss3Alt },
+      { name: "JavaScript", icon: IoLogoJavascript },
+      { name: "TypeScript", icon: BiLogoTypescript },
+      { name: "React", icon: FaReact },
+      { name: "Next Js", icon: null },
+      { name: "Redux", icon: null },
+      { name: "Vite", icon: null },
+      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "Styled Component", icon: SiStyledcomponents },
+      { name: "Nivo Core", icon: null },
+      { name: "Axios", icon: null },
+      { name: "Yup", icon: null },
+    ],
+  },
+  {
+    labelKey: "skills.groupAndroid",
+    skills: [
+      { name: "Kotlin", icon: SiKotlin },
+      { name: "Jetpack Compose", icon: SiJetpackcompose },
+      { name: "Android Studio", icon: SiAndroidstudio },
+      { name: "Retrofit", icon: null },
+      { name: "Firebase", icon: SiFirebase },
+      { name: "Material Design", icon: null },
+    ],
+  },
+  {
+    labelKey: "skills.groupBackend",
+    skills: [
+      { name: "Node Js", icon: FaNodeJs },
+      { name: "Laravel", icon: FaLaravel },
+      { name: "mySQL", icon: null },
+      { name: "REST API", icon: SiPostman },
+    ],
+  },
+  {
+    labelKey: "skills.groupTesting",
+    skills: [
+      { name: "Jest", icon: SiJest },
+      { name: "Cypress", icon: SiCypress },
+      { name: "Eslint", icon: SiEslint },
+      { name: "Prettier", icon: SiPrettier },
+      { name: "Light House", icon: null },
+      { name: "Webpack", icon: SiWebpack },
+    ],
+  },
+  {
+    labelKey: "skills.groupTools",
+    skills: [
+      { name: "Git", icon: FaGitAlt },
+      { name: "Github", icon: DiGithubAlt },
+      { name: "Gitlab", icon: FaGitlab },
+      { name: "Bitbucket", icon: DiBitbucket },
+      { name: "Jira", icon: FaJira },
+      { name: "Figma", icon: FaFigma },
+      { name: "VsCode", icon: SiVisualstudiocode },
+      { name: "npm", icon: FaNpm },
+      { name: "Vercel", icon: CgVercel },
+      { name: "AI-Assisted Dev", icon: SiOpenai },
+    ],
+  },
+];
+
+function SkillChip({ name, icon: Icon }) {
+  return (
+    <span className="inline-flex items-center gap-x-2 py-3 px-3 rounded-xl font-medium bg-red-100 text-red-800 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:bg-red-800/30 dark:text-red-500">
+      {Icon ? <Icon className="shrink-0 text-xl" aria-hidden="true" /> : null}
+      <span className="text-sm">{name}</span>
+    </span>
+  );
+}
 
 function Skills() {
+  const { t } = useContext(AppContext);
+
   return (
     <section id="skills" className="mx-4 lg:mx-20">
       {/* =========== SKILLS TITLE =========== */}
-      <h4 className="text-4xl font-bold text-center mt-20 dark:text-white">
-        Technologies I Use.
+      <h4 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white mt-20">
+        {t("skills.title")}{" "}
+        <span className="text-red-800 dark:text-red-500">
+          {t("skills.titleAccent")}
+        </span>
       </h4>
-      {/* =========== LIST OF SKILLS =========== */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 mt-8">
-				<span className="inline-flex items-center justify-between gap-x-2 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <FaHtml5 className="text-2xl" /> HTML
-        </span>
+      <p className="mt-3 max-w-2xl leading-7 text-zinc-600 dark:text-zinc-400">
+        {t("skills.intro")}
+      </p>
 
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <FaCss3Alt className="text-2xl" /> CSS
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <IoLogoJavascript className="text-2xl" /> JavaScript
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <BiLogoTypescript className="text-2xl" /> TypeScript
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <FaReact className="text-2xl" /> React
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-           <div></div> Vite
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-           <div></div> Redux
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <div></div> Next Js
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <FaNodeJs className="text-2xl" /> Node Js
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <SiTailwindcss className="text-2xl" /> Tailwind
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <SiJest className="text-2xl" /> Jest
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <SiEslint className="text-2xl" /> Eslint
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <SiWebpack className="text-2xl" /> Webpack
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <FaGitAlt className="text-2xl" /> Git
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <DiGithubAlt className="text-2xl" /> Github
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <DiBitbucket className="text-2xl" /> Bitbucket
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <FaGitlab className="text-2xl" /> Gitlab
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <CgVercel className="text-2xl" /> Vercel
-        </span>
-				<span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <SiPostman className="text-2xl" /> Postman
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <div></div> mySQL
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <div></div> Nivo Core
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <div></div> Axios
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <FaLaravel className="text-2xl" /> Laravel
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-           <div></div> Light House
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-           <FaJira className="text-2xl" /> Jira
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-           <FaFigma className="text-2xl" /> Figma
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-           <SiVisualstudiocode className="text-2xl" /> VsCode
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-           <SiCypress className="text-2xl" /> Cypress
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-           <SiStyledcomponents className="text-2xl" /> Styled Component
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <div></div> Yup
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <FaNpm className="text-2xl" /> npm
-        </span>
-        <span className="inline-flex items-center justify-between gap-x-1.5 py-4 px-3 hover:-translate-y-1.5 transition-translate duration-500 rounded-xl font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500">
-          <SiPrettier className="text-2xl" /> Prettier
-        </span>
+      {/* =========== SKILL GROUPS =========== */}
+      <div className="flex flex-col gap-8 mt-8">
+        {skillGroups.map((group) => (
+          <div key={group.labelKey}>
+            <h5 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
+              {t(group.labelKey)}
+            </h5>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
+              {group.skills.map((skill) => (
+                <SkillChip key={skill.name} name={skill.name} icon={skill.icon} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* =========== HIGHLIGHT: AI-ASSISTED WORKFLOW =========== */}
+      <div className="mt-10 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <h5 className="flex items-center gap-2 text-base font-bold text-zinc-900 dark:text-zinc-100">
+          <SiOpenai className="text-xl text-red-800 dark:text-red-500" aria-hidden="true" />
+          {t("skills.aiTitle")}
+        </h5>
+        <p className="mt-2 leading-7 text-sm text-zinc-600 dark:text-zinc-400">
+          {t("skills.aiSubtitle")}
+        </p>
+        <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+          {[
+            "skills.aiPoint1",
+            "skills.aiPoint2",
+            "skills.aiPoint3",
+            "skills.aiPoint4",
+          ].map((key) => (
+            <li key={key} className="flex gap-2.5">
+              <svg
+                className="shrink-0 size-4 mt-1 text-red-800 dark:text-red-500"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                {t(key)}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

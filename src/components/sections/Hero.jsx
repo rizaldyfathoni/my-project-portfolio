@@ -1,49 +1,100 @@
-import user_info from "../../data/user_info.js";
+import { useContext } from "react";
+import { getContent } from "../../data/user_info.js";
+import { AppContext } from "../../context/AppContext.js";
 import { IoIosArrowForward } from "react-icons/io";
 
 function Hero() {
+  const { t, lang } = useContext(AppContext);
+  const user_info = getContent(lang);
+
   return (
-    <section id="hero" className="pb-28 md:pb-44 pt-24 sm:pt-28 md:pt-32 flex px-6 lg:px-24">
+    <section
+      id="hero"
+      className="pb-28 md:pb-44 pt-24 sm:pt-28 md:pt-32 flex px-6 lg:px-24"
+    >
       <div className="self-center">
-        <div className="hs-tooltip [--placement:right] w-20 hs-tooltip-toggle">
+        {/* =========== FOTO MOBILE + TOOLTIP CSS-ONLY =========== */}
+        <div className="group relative mb-6 w-20 lg:hidden">
           <img
             src={user_info.main.photo}
-            className="rounded-full mb-6 lg:hidden"
-            alt="Rizaldy Fathoni"
+            className="w-20 h-20 rounded-full object-cover"
+            alt={t("hero.photoAlt")}
+            width="80"
+            height="80"
+            decoding="async"
           />
-
-          {/* =========== TOOLTIP TEXT =========== */}
-          <span className="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 transition-opacity  inline-block absolute invisible z-10 py-1 px-2 bg-white border dark:border-zinc-800 dark:bg-zinc-950 text-xs font-medium text-zinc-950 dark:text-white rounded shadow-sm" role="tooltip">
-            Hello! 👋 How are you doing? 🤔
+          <span
+            role="tooltip"
+            className="pointer-events-none absolute left-full top-1/2 z-10 ml-2 -translate-y-1/2 whitespace-nowrap rounded border border-zinc-200 bg-white px-2 py-1 text-xs font-medium text-zinc-900 opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+          >
+            {t("hero.greeting")}
           </span>
         </div>
-        <div className="flex gap-2 align-center flex-wrap md:flex-nowrap">
+
+        <div className="flex gap-2 items-center flex-wrap md:flex-nowrap">
           <div className="lg:w-[80%] text-zinc-900 dark:text-zinc-100 self-center">
-            <h2 className="text-xl">{user_info.main.role}</h2>
-            <h1 className="font-black mt-3 text-5xl lg:w-[85%]">
+            {/* Availability status — the first signal a recruiter looks for. */}
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-900/30 dark:text-emerald-400">
+              <span className="relative flex size-2" aria-hidden="true">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+              </span>
+              {t("hero.available")}
+            </span>
+
+            <h1 className="font-black mt-4 text-4xl sm:text-5xl lg:w-[85%]">
               {user_info.main.name}
             </h1>
+
+            <p className="mt-2 text-lg font-medium text-zinc-600 dark:text-zinc-400">
+              {user_info.main.role}
+            </p>
 
             <p className="mt-6 dark:text-zinc-300 text-base font-light lg:w-[87%] leading-7">
               {user_info.main.description}
             </p>
 
             <p className="mt-6 dark:text-zinc-300 text-base lg:w-[87%] leading-7 font-bold">
-              Creating impactful web experiences with precision and performance.
+              {t("hero.tagline")}
             </p>
 
-            <div className="flex gap-2 mt-6">
+            {/* Core tech summary, scannable in about three seconds. */}
+            <ul className="mt-6 flex flex-wrap gap-2 lg:w-[87%]" aria-label={t("hero.coreTech")}>
+              {[
+                "React",
+                "Next.js",
+                "TypeScript",
+                "Kotlin",
+                "Jetpack Compose",
+              ].map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap items-center gap-2 mt-6">
               <a
                 href="#projects"
                 className="px-6 py-3 rounded-lg border border-black hover:bg-red-800 hover:text-white hover:border-red-800 dark:border-white font-medium transition-all duration-300"
               >
-                Portfolio
+                {t("hero.viewProjects")}
+              </a>
+              <a
+                href={user_info.main.resume}
+                download="CV Rizaldy Fathoni.pdf"
+                className="px-6 py-3 rounded-lg bg-red-800 text-white border border-red-800 hover:bg-red-900 hover:border-red-900 font-medium transition-all duration-300"
+              >
+                {t("hero.downloadCv")}
               </a>
               <a
                 href="#contact"
                 className="px-6 py-3 hover:text-red-800 dark:hover:text-red-500 transition-all duration-300 flex gap-3 hover:gap-4"
               >
-                <span className="self-center font-medium">Contact</span>
+                <span className="self-center font-medium">{t("hero.contact")}</span>
                 <IoIosArrowForward className="self-center" />
               </a>
             </div>
@@ -54,6 +105,9 @@ function Hero() {
               className="rounded-[10%] transform rotate-3"
               src={user_info.main.photo}
               alt="Rizaldy Fathoni"
+              width="480"
+              height="480"
+              decoding="async"
             />
           </div>
         </div>

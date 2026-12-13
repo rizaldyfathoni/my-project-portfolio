@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rizaldy Fathoni — CV</title>
+<style>
+  @page { size: A4; margin: 0; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --header-bg: #5a6579;
+    --header-bg-dark: #4a5364;
+    --ink: #1f1f1f;
+    --rule: #2f2f2f;
+    --muted: #333;
+  }
+
+  html, body {
+    background: #d9d9d9;
+    /* ATS: Arial di depan Helvetica Neue. Fallback Helvetica Neue (bold)
+       menyebabkan tiap kata diekstrak sebagai text-run terpisah. */
+    font-family: "Lato", Arial, "Helvetica Neue", Helvetica, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    /* ATS: matikan ligatur agar "workflow", "scaffolding", "filters"
+       tidak diekstrak sebagai glyph gabungan (ﬂ, ﬀ, ﬁ). */
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+    -webkit-font-variant-ligatures: none;
+  }
+
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    margin: 0 auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ================= HEADER ================= */
+  /* ATS: header TIDAK boleh position:relative / z-index, karena elemen
+     ter-position dicetak paling akhir oleh generator PDF sehingga nama &
+     kontak terbaca di akhir dokumen. Dekorasi sudut diganti gradient. */
+  .cv-header {
+    flex-shrink: 0;
+    background-color: var(--header-bg);
+    background-image: linear-gradient(135deg, transparent 52%, var(--header-bg-dark) 52%);
+    color: #ffffff;
+    padding: 12mm 16mm 7mm 16mm;
+    overflow: hidden;
+  }
+
+  .cv-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 36pt;
+    letter-spacing: 1.5px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .cv-role {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15pt;
+    margin-top: 2mm;
+    color: #f2f2f2;
+  }
+
+  .cv-contact {
+    margin-top: 4mm;
+    font-size: 9.4pt;
+    line-height: 1.5;
+    color: #f4f4f4;
+    max-width: 94%;
+  }
+  .cv-contact .sep { margin: 0 4px; }
+  .cv-contact a { color: #ffffff; text-decoration: none; }
+
+  /* ================= BODY ================= */
+  .cv-body {
+    padding: 6mm 16mm 7mm 16mm;
+    flex: 1;
+  }
+
+  section { margin-bottom: 3.5mm; }
+
+  .section-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 10pt;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #2b2b2b;
+    padding-bottom: 1.2mm;
+    border-bottom: 1.6px solid var(--rule);
+    margin-bottom: 2.5mm;
+  }
+
+  .profile-text {
+    font-size: 9.4pt;
+    line-height: 1.4;
+    color: var(--muted);
+    text-align: justify;
+  }
+
+  /* ---------- Work experience rows ---------- */
+  .entry {
+    display: grid;
+    grid-template-columns: 34mm 1fr;
+    column-gap: 4mm;
+    margin-bottom: 3mm;
+  }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-date {
+    font-size: 9pt;
+    color: #2f2f2f;
+    padding-top: 0.4mm;
+  }
+
+  .entry-content { font-size: 9.3pt; color: var(--muted); }
+
+  /* Satu perusahaan, beberapa role: judul perusahaan di atas, lalu role. */
+  .entry-company-name {
+    font-weight: 700;
+    font-size: 10.4pt;
+    color: #161616;
+    margin-bottom: 0.4mm;
+  }
+  .entry-company-meta {
+    font-style: italic;
+    font-size: 9.2pt;
+    color: #2f2f2f;
+    margin-bottom: 1.6mm;
+  }
+  .role-line {
+    font-size: 9.3pt;
+    color: #1c1c1c;
+    margin: 0 0 0.6mm;
+  }
+  .role-line .role-title { font-weight: 700; }
+  .role-line .role-dates { font-weight: 400; color: #2f2f2f; }
+  .role-line .role-note { font-weight: 400; font-style: italic; color: #4a4a4a; }
+  .role-bullets { margin-bottom: 1.8mm; }
+  .role-bullets:last-child { margin-bottom: 0; }
+
+  .entry-title {
+    font-weight: 700;
+    font-size: 10pt;
+    color: #1c1c1c;
+    margin-bottom: 0.4mm;
+  }
+  .entry-company {
+    font-weight: 700;
+    font-style: italic;
+    font-size: 9.3pt;
+    color: #1c1c1c;
+    margin-bottom: 1mm;
+  }
+  .entry-subhead {
+    font-weight: 700;
+    font-style: italic;
+    font-size: 9.3pt;
+    margin: 1.2mm 0 0.5mm;
+    color: #1c1c1c;
+  }
+
+  ul.bullets {
+    /* Marker list asli (bukan ::before absolute) supaya tiap bullet
+       terekstrak sebagai satu baris utuh oleh parser ATS. */
+    list-style: disc outside;
+    margin: 0;
+    padding-left: 4.2mm;
+  }
+  ul.bullets li {
+    line-height: 1.35;
+    margin-bottom: 0.35mm;
+    font-size: 9.3pt;
+    padding-left: 0.4mm;
+  }
+
+  /* ---------- Education ---------- */
+  .edu-row {
+    display: grid;
+    grid-template-columns: 34mm 1fr;
+    column-gap: 4mm;
+    margin-bottom: 2.6mm;
+  }
+  .edu-row:last-child { margin-bottom: 0; }
+  .edu-date { font-size: 9pt; color: #2f2f2f; padding-top: 0.4mm; }
+  .edu-name { font-weight: 700; font-size: 10pt; color: #1c1c1c; line-height: 1.25; }
+  .edu-detail {
+    font-size: 9.2pt;
+    color: var(--muted);
+    line-height: 1.35;
+    margin-top: 0.5mm;
+  }
+  .edu-label { font-weight: 700; font-style: italic; color: #1c1c1c; }
+
+  /* ---------- Skills table ---------- */
+  .skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.8pt;
+  }
+  .skills-table tr { vertical-align: top; }
+  .skills-table td { padding: 1.6mm 0; line-height: 1.5; }
+  .skills-table td.label {
+    width: 42mm;
+    padding-right: 6mm;
+    color: #2b2b2b;
+  }
+  .skills-table td.value { color: #333; }
+  .dot { color: #333; margin: 0 3px; }
+
+  /* ---------- Languages ---------- */
+  .lang-row {
+    display: flex;
+    gap: 24mm;
+    font-size: 10pt;
+    margin-top: 1mm;
+  }
+  .lang-item { display: flex; gap: 10mm; }
+  .lang-level { color: #333; }
+
+  /* print helpers */
+  @media screen {
+    .page { box-shadow: 0 2px 14px rgba(0,0,0,.22); margin: 10mm auto; }
+  }
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    .page + .page { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <header class="cv-header">
+    <div class="cv-name">Rizaldy Fathoni</div>
+    <div class="cv-role">Frontend & Android Developer</div>
+    <div class="cv-contact">
+      Jl. KPBD Kp. Kecil No. 38 Rt. 001/02, Jakarta Barat, Indonesia <span class="sep">•</span> 08999180938 <span class="sep">•</span> <a href="mailto:rizaldyfathooni@gmail.com">rizaldyfathooni@gmail.com</a><br />
+      <a href="https://my-project-portfolio-tau.vercel.app/">my-project-portfolio-tau.vercel.app</a> <span class="sep">•</span> <a href="https://linkedin.com/in/rizaldy-fathoni">linkedin.com/in/rizaldy-fathoni</a> <span class="sep">•</span> <a href="https://github.com/rizaldyfathoni">github.com/rizaldyfathoni</a>
+    </div>
+  </header>
+
+  <div class="cv-body">
+    <!-- PROFILE -->
+    <section>
+      <h2 class="section-title">Profile</h2>
+      <p class="profile-text">
+        Experienced Frontend Developer with expertise in building responsive and intuitive user interfaces using
+        technologies such as HTML, CSS, JavaScript, and modern frameworks like React. Proven ability to improve
+        performance and user experience on various projects, including successfully optimizing page load speeds by up to
+        40% and contributing to cross-functional teams for large-scale digital product development.
+      </p>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section>
+      <h2 class="section-title">Work Experience</h2>
+
+      <!-- ATS: satu employer, beberapa role (bukan duplikat entri).
+           Tanggal per role eksplisit, format konsisten MMM YYYY – MMM YYYY. -->
+      <div class="entry">
+        <div class="entry-date">May 2021 – Present</div>
+        <div class="entry-content">
+          <div class="entry-company-name">Netmonk by Telkom Indonesia</div>
+          <div class="entry-company-meta">Jakarta, Indonesia</div>
+
+          <div class="role-line">
+            <span class="role-title">Android Developer</span>
+            <span class="role-dates"> | Jan 2026 – Present</span>
+            <span class="role-note"> (Secondary Role · 20% focus)</span>
+          </div>
+          <ul class="bullets role-bullets">
+            <li>Ported the existing web-based network monitoring platform into a native Android application using Kotlin and Jetpack Compose, covering 5 core modules: dashboards, data tables, charts, filters, and settings.</li>
+            <li>Rebuilt core web features as mobile screens optimized for small displays and touch input across multiple screen sizes and Android versions.</li>
+            <li>Integrated the Android client with the same REST APIs powering the web platform, ensuring data consistency and eliminating duplicate backend work.</li>
+            <li>Applied an AI-assisted (LLM) development workflow for scaffolding and boilerplate, then manually reviewed and refactored generated code, reducing initial screen build time by approximately 30%.</li>
+            <li>Technologies: Kotlin, Jetpack Compose, Android SDK, Gradle, Retrofit, REST APIs, Android Studio, Git.</li>
+          </ul>
+
+          <div class="role-line">
+            <span class="role-title">Frontend Developer</span>
+            <span class="role-dates"> | May 2021 – Present</span>
+            <span class="role-note"> (Primary Role · 80% focus)</span>
+          </div>
+          <ul class="bullets role-bullets">
+            <li>Developed and maintained frontend features across 5 enterprise modules (Network Monitoring, Analytics, and Reporting) using React, Next.js, TypeScript, and Tailwind CSS.</li>
+            <li>Increased page load speed by up to 40% through code splitting, lazy loading, and asset optimization, improving Core Web Vitals and user retention.</li>
+            <li>Delivered 2+ features, UI fixes, and stability improvements within each 2-week Agile sprint, maintaining a consistent release cadence.</li>
+            <li>Collaborated with UI/UX designers, backend developers, and product teams to deliver responsive, accessible interfaces aligned with business goals.</li>
+            <li>Conducted code reviews, wrote unit tests with Jest, and resolved bugs to improve application stability and code quality.</li>
+            <li>Technologies: React, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, SCSS, REST APIs, Git, Jest, Webpack, Vite.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">Mar 2021 – Apr 2021</div>
+        <div class="entry-content">
+          <div class="entry-title">Full-Stack Web Developer (Intern)</div>
+          <div class="entry-company">Kelurahan Bintaro, Jakarta, Indonesia</div>
+          <ul class="bullets">
+            <li>Built an end-to-end online citizen registration web application covering frontend, backend, and database layers.</li>
+            <li>Developed application features and business logic using Laravel and optimized MySQL queries, reducing average page response time by approximately 25%.</li>
+            <li>Integrated the user interface with backend APIs, including authentication, middleware, and external service integrations.</li>
+            <li>Wrote and ran unit tests, debugged issues, and deployed the application to a production server with stable performance.</li>
+            <li>Delivered a secure, user-friendly registration system with an efficient relational database schema and responsive UI for desktop and mobile devices.</li>
+            <li>Technologies: Laravel, PHP, MySQL, JavaScript, HTML5, CSS3, Bootstrap, REST APIs, Git.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+  <div class="cv-body" style="padding-top:14mm;">
+    <!-- EDUCATION -->
+    <section>
+      <h2 class="section-title">Education</h2>
+      <div class="edu-row">
+        <div class="edu-date">Sep 2018 – Sep 2022</div>
+        <div>
+          <div class="edu-name">Bachelor of Informatics Engineering (S1)</div>
+          <div class="edu-detail">Universitas Pamulang — Pamulang, South Tangerang, Banten, Indonesia</div>
+          <div class="edu-detail"><span class="edu-label">Relevant Coursework:</span> Data Structures and Algorithms, Web Programming, Database Systems, Object-Oriented Programming, Software Engineering, Human–Computer Interaction.</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-date">Jul 2015 – Jun 2018</div>
+        <div>
+          <div class="edu-name">Senior High School — Natural Sciences (IPA)</div>
+          <div class="edu-detail">MAN 22 Jakarta (Madrasah Aliyah Negeri 22) — Jakarta, Indonesia</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section>
+      <h2 class="section-title">Skills</h2>
+      <table class="skills-table">
+        <tr>
+          <td class="label">Tools</td>
+          <td class="value">HTML5<span class="dot">•</span>CSS3<span class="dot">•</span>SCSS/SASS<span class="dot">•</span>JavaScript (ES6+)<span class="dot">•</span>TypeScript<span class="dot">•</span>DevTools Browsers (Chrome, Firefox)<span class="dot">•</span>Figma</td>
+        </tr>
+        <tr>
+          <td class="label">Frameworks & Libraries</td>
+          <td class="value">Next.js<span class="dot">•</span>React.js</td>
+        </tr>
+        <tr>
+          <td class="label">CSS Framework</td>
+          <td class="value">Tailwind CSS<span class="dot">•</span>Styled Component</td>
+        </tr>
+        <tr>
+          <td class="label">Build Tools</td>
+          <td class="value">NPM<span class="dot">•</span>Yarn<span class="dot">•</span>Vite<span class="dot">•</span>Webpack</td>
+        </tr>
+        <tr>
+          <td class="label">Version Control</td>
+          <td class="value">Git<span class="dot">•</span>GitHub<span class="dot">•</span>GitLab</td>
+        </tr>
+        <tr>
+          <td class="label">Editor</td>
+          <td class="value">Visual Studio Code</td>
+        </tr>
+        <tr>
+          <td class="label">Programming Languages Android</td>
+          <td class="value">Kotlin</td>
+        </tr>
+        <tr>
+          <td class="label">Mobile Development</td>
+          <td class="value">Android Development</td>
+        </tr>
+        <tr>
+          <td class="label">IDE & Tools</td>
+          <td class="value">Android Studio</td>
+        </tr>
+        <tr>
+          <td class="label">Development</td>
+          <td class="value">Android SDK<span class="dot">•</span>Gradle</td>
+        </tr>
+        <tr>
+          <td class="label">Hard Skills</td>
+          <td class="value">Responsive and Interactive Interface Development<span class="dot">•</span>Dynamic UI Creation with React.js or Next.js<span class="dot">•</span>Styling Using CSS3, Tailwind CSS, and Styled Component<span class="dot">•</span>Frontend Performance and Accessibility Optimization<span class="dot">•</span>Using Git for Version Control<span class="dot">•</span>Frontend Integration with Backend APIs<span class="dot">•</span>Debugging Using Browser DevTools</td>
+        </tr>
+        <tr>
+          <td class="label">Soft Skills</td>
+          <td class="value">Technical Problem Solving and Troubleshooting<span class="dot">•</span>Collaboration and Communication Within Development Teams<span class="dot">•</span>Time Management and Task Prioritization<span class="dot">•</span>Ability to Quickly Learn New Technologies<span class="dot">•</span>Creativity in Design and User Experience (UX)</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section style="margin-bottom:0;">
+      <h2 class="section-title">Languages</h2>
+      <div class="lang-row">
+        <div class="lang-item">
+          <span>Indonesian</span>
+          <span class="lang-level">Native speaker</span>
+        </div>
+        <div class="lang-item">
+          <span>English</span>
+          <span class="lang-level">Intermediate</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

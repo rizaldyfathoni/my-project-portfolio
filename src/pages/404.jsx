@@ -1,7 +1,10 @@
+import { useContext } from "react";
+import { AppContext } from "../context/AppContext.js";
 import { FaSadTear } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom';
 
 function NotFound() {
+    const { t } = useContext(AppContext);
     const navigate = useNavigate();
 
     return (
@@ -10,17 +13,15 @@ function NotFound() {
                 <div className='flex h-screen justify-center px-6'>
                     <div className='self-center text-zinc-900 dark:text-zinc-300'>
                         <div className='flex text-5xl justify-center font-bold gap-4'>
-                            Oops! <FaSadTear />
+                            {t("notFound.title")} <FaSadTear aria-hidden="true" />
                         </div>
                         <div className="text-center leading-7 mt-6 text-lg font-light text-zinc-500 dark:text-zinc-400">
-                            We can&lsquo;t seem to find the page you&lsquo;re looking
-                            for.
-                            <br />
-                            The requested URL &quot;{window.location.href}&quot; was
-                            not found on this server.
+                            {t("notFound.description")}
                         </div>
                         <div className='text-center mt-6'>
-                            <button onClick={() => navigate("/")} className='bg-red-800 hover:bg-red-700 text-white px-6 py-4 rounded-xl'>Go back to homepage</button>
+                            <button type="button" onClick={() => navigate("/")} className='bg-red-800 hover:bg-red-700 text-white px-6 py-4 rounded-xl'>
+                                {t("notFound.back")}
+                            </button>
                         </div>
                     </div>
                 </div>

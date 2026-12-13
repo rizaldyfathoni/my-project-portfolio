@@ -1,49 +1,77 @@
+import { useContext } from "react";
+import { AppContext } from "../context/AppContext.js";
 import { CiLink } from "react-icons/ci";
 
-function Project({ title, description, technologies, link, img }) {
+function Project({ title, description, technologies, link, img, onOpen }) {
+  const { t } = useContext(AppContext);
   return (
-    <div className="hover:bg-zinc-100 hover:dark:bg-zinc-900 transition-all duration-300 p-6 md:rounded-xl relative">
-      <div className="flex gap-2 overflow-x-scroll py-2">
-        {/* =========== TECHNOLOGIES USED =========== */}
-        {technologies.split(",").map((tech, index) => (
-          <span
-            className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500"
-            key={index}
-          >
-            {tech}
-          </span>
-        ))}
+    <div className="group relative flex h-full flex-col p-6 transition-all duration-300 md:rounded-xl hover:bg-zinc-100 hover:dark:bg-zinc-900">
+      {/* =========== TECHNOLOGIES USED =========== */}
+      <div className="flex gap-2 overflow-x-auto py-2">
+        {(technologies || "")
+          .split(",")
+          .map((tech) => tech.trim())
+          .filter(Boolean)
+          .map((tech) => (
+            <span
+              className="inline-flex items-center gap-x-1.5 py-1.5 px-3 whitespace-nowrap rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500"
+              key={tech}
+            >
+              {tech}
+            </span>
+          ))}
       </div>
+
       {/* =========== PROJECT TITLE =========== */}
-        <h3 className="font-bold text-lg text-zinc-700 dark:text-zinc-300 mt-4">
-          {title}
-        </h3>
-        {/* =========== PROJECT DESCRIPTION =========== */}
-        <div className="text-zinc-500 dark:text-zinc-300 mt-4">
-          <img src={img} alt="Component image" />
+      <h5 className="font-bold text-lg text-zinc-700 dark:text-zinc-300 mt-4">
+        {title}
+      </h5>
+
+      {/* =========== PROJECT IMAGE =========== */}
+      {img ? (
+        <div className="mt-4 overflow-hidden rounded-lg">
+          <img
+            src={img}
+            alt={`${title} preview`}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto rounded-lg transition-transform duration-500 group-hover:scale-[1.02]"
+          />
         </div>
-        <p className="leading-7 text-zinc-500 dark:text-zinc-300 font-light text-base mt-4">
-          {description}
-        </p>
-        {
-          link !== '' ?
-          <>
-            <div className="flex justify-center items-center gap-6 text-zinc-600 dark:text-zinc-300 font-medium">
-              <a href={link} target="_blank" className="flex gap-2 mt-4 hover:text-red-800 hover:dark:text-red-500 cursor-pointer transition-all duration-300" rel="noreferrer">
-                <CiLink className="text-2xl self-center" />
-                <span className="text-xs self-center">
-                  View Project
-                </span>
-              </a>
-              {/* <a href={github} className="flex gap-2 mt-4 hover:text-red-800 hover:dark:text-red-500 cursor-pointer transition-all duration-300">
-                <CiLink className="text-2xl self-center" />
-                <span className="text-xs self-center">
-                  View Github
-                </span>
-              </a> */}
-            </div>
-          </> : null
-        }
+      ) : null}
+
+      {/* =========== PROJECT DESCRIPTION =========== */}
+      <p className="leading-7 text-zinc-500 dark:text-zinc-300 font-light text-base mt-4">
+        {description}
+      </p>
+
+      {/* mt-auto keeps the action row pinned to the bottom of the card even
+          when descriptions differ in length. */}
+      <div className="mt-auto flex flex-wrap items-center gap-6 pt-4 text-zinc-600 dark:text-zinc-300 font-medium">
+        {onOpen ? (
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`${t("projects.viewDetailsFor")} ${title}`}
+            className="flex items-center gap-2 hover:text-red-800 hover:dark:text-red-500 cursor-pointer transition-all duration-300"
+          >
+            <span className="text-xs">{t("projects.detail")}</span>
+          </button>
+        ) : null}
+
+        {link ? (
+          <a
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${t("projects.openInNewTab")} — ${title}`}
+            className="flex gap-2 hover:text-red-800 hover:dark:text-red-500 cursor-pointer transition-all duration-300"
+          >
+            <CiLink className="text-2xl self-center" aria-hidden="true" />
+            <span className="text-xs self-center">{t("projects.viewProject")}</span>
+          </a>
+        ) : null}
+      </div>
     </div>
   );
 }

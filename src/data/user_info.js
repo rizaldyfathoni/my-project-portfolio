@@ -2,10 +2,11 @@ const info = {
     // ============ MAIN DETAILS ============
     main: {
         name: "Rizaldy Fathoni",
-        description: "I am a Frontend Developer with a strong focus on creating scalable, secure, and responsive web applications. Skilled in various modern frameworks and technologies, I specialize in delivering high-performance interfaces that enhance user experience. Passionate about writing clean, maintainable code that follows industry best practices and standards. My professional journey includes contributing to large-scale projects such as Netmonk.id, where I worked closely with designers, backend developers, and product teams to deliver optimized and maintainable code. I have experience in translating complex requirements into functional, performant web features that align with user needs and business goals",
-        role: "Frontend Developer",
+        description: "I am a Frontend Developer with a strong focus on creating scalable, secure, and responsive web applications. Skilled in various modern frameworks and technologies, I specialize in delivering high-performance interfaces that enhance user experience. Passionate about writing clean, maintainable code that follows industry best practices and standards. My professional journey includes contributing to large-scale projects such as Netmonk.id, where I worked closely with designers, backend developers, and product teams to deliver optimized and maintainable code. I have experience in translating complex requirements into functional, performant web features that align with user needs and business goals. At Netmonk, I was also assigned to bring the existing web-based monitoring platform to Android, rebuilding its core features natively with Kotlin and Jetpack Compose.",
+        role: "Frontend & Android Developer",
         photo: "photo.webp",
         email: "rizaldyfathooni@gmail.com",
+        resume: "resume.pdf",
     },
 
     // ============ SOCIAL LINKS ============
@@ -24,8 +25,15 @@ const info = {
             technologies: "NextJs, Tailwind, Eslint, Webpack, Prettier, Jest",
             link: "https://netmonk.id/"
 		},
-        { 
-			title: "Help Center Netmonk",
+        {
+   title: "Netmonk Android App",
+            img: 'netmonk.webp',
+   description: "Assigned by Netmonk to port the existing web-based network monitoring platform to a native Android application. Rebuilt core features such as dashboards, data tables, charts, and filters with Kotlin and Jetpack Compose, adapting the web UI/UX into mobile-friendly patterns for small screens and touch input while reusing the same backend APIs.",
+   technologies: "Kotlin, Jetpack Compose, Android Studio, Firebase, Retrofit",
+            link: ""
+  },
+        {
+   title: "Help Center Netmonk",
             img: 'help-center.webp',
 			description: "Developed a responsive and maintainable customer help center using Next.js and Tailwind CSS, featuring searchable docs, manual downloads, and categorized issues to enhance user support.",
 			technologies: "NextJs, Tailwind, Eslint, Webpack, Prettier, Jest",
@@ -127,22 +135,41 @@ const info = {
     ],
 
     // ============ EXPERIENCE ============
+    // Satu perusahaan bisa punya beberapa role (roles[]). `type` dipakai
+    // untuk label peran ("primary"/"secondary") dan `percent` untuk porsi
+    // fokus. Entri tanpa roles tetap didukung (single role).
     experience: [
         {
-            position: "Frontend Developer",
             company: "Netmonk by Telkom Indonesia",
             duration: "20 May 2021 - Now",
             image: "netmonk.webp",
-            descriptions: [
-                // "Actively contributed to the ongoing development of a web application.",
-                // "Conduct discussions if there are differences of opinion or in making decisions",
-                // "fixing the application if there is a bug",
-                // "Mentored by senior developers on best practices and code optimization.",
-                "Developed and maintained features for Netmonk.id web application.",
-                "Collaborated with UI/UX designers to implement responsive interfaces and improve user experience.",
-                "Optimized frontend performance, improving page load speed by up to 25%.",
-                "Conducted code reviews and bug fixes to ensure stability and quality of the application",
-            ]
+            roles: [
+                {
+                    position: "Frontend Developer",
+                    type: "primary",
+                    percent: 80,
+                    duration: "20 May 2021 - Now",
+                    descriptions: [
+                        "Developed and maintained features for Netmonk.id web application.",
+                        "Collaborated with UI/UX designers to implement responsive interfaces and improve user experience.",
+                        "Optimized frontend performance, improving page load speed by up to 25%.",
+                        "Conducted code reviews and bug fixes to ensure stability and quality of the application.",
+                    ],
+                },
+                {
+                    position: "Android Developer",
+                    type: "secondary",
+                    percent: 20,
+                    duration: "2026 - Now",
+                    descriptions: [
+                        "Assigned by Netmonk to port the existing web-based network monitoring platform into a native Android application.",
+                        "Rebuilt core web features such as dashboards, data tables, charts, and filters as mobile screens using Kotlin and Jetpack Compose.",
+                        "Adapted the web UI/UX into mobile design patterns, reshaping layouts and interactions for small screens and touch input.",
+                        "Integrated the Android client with the same backend APIs powering the web platform to keep data consistent across both products.",
+                        "Applied an AI-assisted (LLM) workflow for scaffolding and boilerplate, then reviewed and refactored the generated code before shipping.",
+                    ],
+                },
+            ],
         },
         {
             position: "Full-Stack - Web Developer (Intern)",
@@ -245,7 +272,136 @@ const info = {
     },
 
     // ============ FOOTER ============
-    footer: "© 2025 Rizaldy Fathoni. All Rights Reserved"
+    footer: `© ${new Date().getFullYear()} Rizaldy Fathoni. All Rights Reserved`
+}
+
+// ============ TERJEMAHAN KONTEN (BAHASA INDONESIA) ============
+// Hanya field yang perlu diterjemahkan. Field teknis (nama, email,
+// path gambar, URL, daftar teknologi) sengaja tidak diduplikasi.
+// Struktur ini di-merge di atas `info` oleh helper getContent().
+const infoId = {
+    main: {
+        description: "Saya Frontend Developer dengan fokus kuat pada pembuatan aplikasi web yang skalabel, aman, dan responsif. Terampil di berbagai framework dan teknologi modern, saya berfokus pada penyajian antarmuka berperforma tinggi yang meningkatkan pengalaman pengguna. Saya menikmati penulisan kode yang bersih dan mudah dipelihara sesuai praktik terbaik industri. Sepanjang perjalanan profesional saya, saya terlibat dalam proyek berskala besar seperti Netmonk.id, bekerja erat dengan desainer, backend developer, dan tim produk untuk menghasilkan kode yang optimal dan mudah dirawat. Saya berpengalaman menerjemahkan kebutuhan kompleks menjadi fitur web yang fungsional dan performan, selaras dengan kebutuhan pengguna dan tujuan bisnis. Di Netmonk, saya juga ditugaskan membawa platform monitoring berbasis web ke Android, membangun ulang fitur intinya secara native dengan Kotlin dan Jetpack Compose.",
+        role: "Frontend & Android Developer",
+    },
+
+    projects: {
+        "Netmonk": "Mengembangkan landing page Netmonk dengan Next.js, Tailwind CSS, dan berbagai tool lain agar kode cepat, responsif, dan mudah dirawat. Halaman ini dioptimalkan untuk SEO dengan UI/UX modern, menampilkan Netmonk sebagai solusi monitoring jaringan yang andal di Indonesia.",
+        "Netmonk Android App": "Ditugaskan oleh Netmonk untuk memindahkan platform monitoring jaringan berbasis web ke aplikasi Android native. Membangun ulang fitur inti seperti dashboard, tabel data, chart, dan filter dengan Kotlin dan Jetpack Compose, mengadaptasi UI/UX web menjadi pola ramah mobile untuk layar kecil dan input sentuh, sambil memakai ulang API backend yang sama.",
+        "Help Center Netmonk": "Mengembangkan pusat bantuan pelanggan yang responsif dan mudah dirawat dengan Next.js dan Tailwind CSS, dilengkapi dokumentasi yang bisa dicari, unduhan manual, dan kategori masalah untuk meningkatkan dukungan pengguna.",
+        "Split View": "Komponen ini membagi tampilan menjadi dua bagian: daftar data di satu sisi dan detail data terpilih di sisi lain. Pendekatan ini memudahkan pengguna menelusuri dan memahami informasi dengan lebih efisien tanpa berpindah halaman, sehingga meningkatkan pengalaman pengguna dalam mengakses dan mengelola data.",
+        "One Time Password": "Komponen ini dipakai untuk memverifikasi login menggunakan kode OTP yang dikirim ke email pengguna. Terdiri dari enam kotak input untuk memasukkan digit kode, beserta tombol Verify untuk melanjutkan proses autentikasi. Biasanya diimplementasikan dengan React beserta validasi real-time dan penyamaran sebagian alamat email demi keamanan.",
+        "Input Search Dropdown Tree": "Komponen ini menampilkan data bersarang dalam dropdown yang bisa dicari, ideal untuk struktur hierarkis seperti grup pengguna atau kategori, sehingga navigasi dan pemilihan menjadi lebih mudah.",
+        "Datepicker Component": "Komponen ini dipakai untuk memilih waktu atau rentang tanggal tertentu. Berguna bagi pengguna yang ingin memfilter dan melihat data berdasarkan periode waktu spesifik, seperti 1 jam terakhir, 7 hari terakhir, atau tanggal kustom dengan jam.",
+        "Table Tree": "Komponen ini dipakai untuk menampilkan data dalam tabel hierarkis (tree), di mana setiap baris dapat memiliki sub-baris atau node anak. Cocok untuk menampilkan struktur data bersarang seperti organisasi, kategori produk, atau direktori file.",
+        "Table": "Komponen ini dipakai untuk menampilkan data dalam format tabel datar, ideal untuk daftar data seperti server, perangkat jaringan, atau inventaris. Perbedaan utamanya dengan Table Tree adalah strukturnya yang tidak hierarkis.",
+        "Input Dropdown Search": "Komponen pencarian dengan daftar dropdown dinamis yang menampilkan hasil berdasarkan input pengguna. Ideal untuk memilih item dari data bersarang seperti grup dan subgrup. Komponen ini sangat berguna dalam konteks tabel tree, menyederhanakan pencarian entitas di dalam struktur hierarkis.",
+        "Activity Log": "Fitur ini melacak aktivitas pengguna sejak mereka login, termasuk waktu, modul, dan tindakan yang dilakukan. Dilengkapi filter waktu, modul, dan tindakan untuk memudahkan pencarian dan analisis.",
+        "Device Usage": "Komponen ini menampilkan donut chart untuk menggambarkan penggunaan perangkat. Sebagai contoh, 90 dari 100 unit sedang dipakai. Visualisasi ini memungkinkan pengguna memahami statistik penggunaan perangkat secara cepat dan intuitif.",
+        "Status Bar": "Komponen ini menampilkan status atau progres data secara visual menggunakan bar. Berguna untuk menunjukkan penggunaan kuota, distribusi sumber daya (seperti jaringan, web, server), atau status lain secara ringkas dan mudah dipahami.",
+        "Dropdown": "Komponen dropdown dipakai untuk menyediakan opsi tindakan seperti View Details, Edit, dan Delete untuk item pada data tabel (mis. data tree/hierarki). Umum dipakai untuk memperkaya antarmuka pada pengelolaan data yang kompleks.",
+    },
+
+    // Carousel konten (chart & contoh komponen UI).
+    // Deskripsi chart sama untuk semua item, jadi cukup satu string.
+    certificateDescription: "Komponen chart dibangun dengan React dan styled-components untuk mempercepat pengembangan. Komponennya reusable, modular, bisa dikustomisasi, dan mudah diintegrasikan dengan berbagai sumber data. Styled-components menjaga konsistensi desain, sementara abstraksi logika meningkatkan efisiensi, konsistensi, dan skalabilitas kode.",
+
+    usageExample: {
+        title: "Beberapa Contoh Penggunaan",
+        description: "Berikut beberapa contoh komponen yang dipakai dalam pengembangan website, seperti tombol, form input, card, navigasi, chart, dan tabel data. Komponen-komponen ini dirancang agar bisa dipakai ulang di berbagai bagian situs, sehingga mempercepat proses pengembangan, menjaga tampilan tetap konsisten, dan menyederhanakan pemeliharaan kode.",
+    },
+
+    education: {
+        "Pamulang University": { degree: "Sarjana Teknik Informatika" },
+        "SMA, MADRASAH ALIYAH NEGRI 22 JAKARTA": { degree: "Ilmu Pengetahuan Alam" },
+    },
+
+    experience: [
+        {
+            roles: [
+                {
+                    descriptions: [
+                        "Mengembangkan dan memelihara fitur untuk aplikasi web Netmonk.id.",
+                        "Berkolaborasi dengan desainer UI/UX untuk mengimplementasikan antarmuka responsif dan meningkatkan pengalaman pengguna.",
+                        "Mengoptimalkan performa frontend, meningkatkan kecepatan muat halaman hingga 25%.",
+                        "Melakukan code review dan perbaikan bug untuk memastikan stabilitas serta kualitas aplikasi.",
+                    ],
+                },
+                {
+                    descriptions: [
+                        "Ditugaskan Netmonk untuk memindahkan platform monitoring jaringan berbasis web menjadi aplikasi Android native.",
+                        "Membangun ulang fitur web inti seperti dashboard, tabel data, chart, dan filter menjadi layar mobile dengan Kotlin dan Jetpack Compose.",
+                        "Mengadaptasi UI/UX web menjadi pola desain mobile, menata ulang layout dan interaksi untuk layar kecil serta input sentuh.",
+                        "Mengintegrasikan klien Android dengan API backend yang sama dengan platform web agar data konsisten di kedua produk.",
+                        "Menerapkan alur kerja berbantuan AI (LLM) untuk scaffolding dan boilerplate, lalu me-review serta me-refactor kode hasil generate sebelum dirilis.",
+                    ],
+                },
+            ],
+        },
+        {
+            descriptions: [
+                "Membangun website pendaftaran agar warga dapat mendaftar secara online.",
+                "Mengintegrasikan Laravel dan MySQL untuk mengelola pemrosesan data backend.",
+                "Merancang antarmuka responsif untuk berbagai perangkat.",
+            ],
+        },
+    ],
+
+    contact: {
+        description: "Terima kasih atas ketertarikan Anda untuk menghubungi saya. Saya terbuka terhadap masukan, pertanyaan, dan saran. Jika Anda memiliki pertanyaan atau komentar spesifik, silakan kirim email langsung ke rizaldyfathooni@gmail.com. Saya berusaha membalas semua pesan dalam 24 jam, meskipun bisa lebih lama pada periode sibuk. Jika Anda lebih suka terhubung lewat media sosial, gunakan tautan media sosial di bawah ini.",
+    },
+};
+
+// ============ HELPER: AMBIL KONTEN SESUAI BAHASA ============
+// Merge dangkal + penanganan khusus untuk array & objek ber-key,
+// supaya hanya string yang diterjemahkan yang tertimpa.
+export function getContent(lang) {
+    if (lang !== "id") return info;
+
+    // Merge satu entri experience: deskripsi level-atas (single role) dan
+    // roles[] bertingkat. Role dicocokkan per-index agar field teknis
+    // (position, type, percent, duration) tetap dari data dasar.
+    const mergeExperience = (base, over) => {
+        if (!over) return base;
+        return base.map((item, i) => {
+            const o = over[i];
+            if (!o) return item;
+
+            if (Array.isArray(item.roles)) {
+                const roles = item.roles.map((role, j) => {
+                    const ro = o.roles?.[j];
+                    return ro ? { ...role, ...ro } : role;
+                });
+                return { ...item, ...o, roles };
+            }
+
+            return { ...item, ...o };
+        });
+    };
+
+    return {
+        ...info,
+        main: { ...info.main, ...infoId.main },
+        contact: { ...info.contact, ...infoId.contact },
+        certificates: info.certificates.map((item) => ({
+            ...item,
+            description: infoId.certificateDescription,
+        })),
+        usage_examples: info.usage_examples.map((item) => ({
+            ...item,
+            title: infoId.usageExample.title,
+            description: infoId.usageExample.description,
+        })),
+        projects: info.projects.map((project) => ({
+            ...project,
+            description: infoId.projects[project.title] ?? project.description,
+        })),
+        education: info.education.map((edu) => ({
+            ...edu,
+            ...(infoId.education[edu.school] || {}),
+        })),
+        experience: mergeExperience(info.experience, infoId.experience),
+    };
 }
 
 export default info
