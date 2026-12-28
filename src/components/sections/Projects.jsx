@@ -192,6 +192,7 @@ function Projects() {
               technologies={project.technologies}
               link={project.link}
               img={project.img}
+              badge={project.badge}
               onOpen={() => setSelected(project)}
             />
           ))}

@@ -2,8 +2,12 @@ import { useContext } from "react";
 import { AppContext } from "../context/AppContext.js";
 import { CiLink } from "react-icons/ci";
 
-function Project({ title, description, technologies, link, img, onOpen }) {
+function Project({ title, description, technologies, link, img, badge, onOpen }) {
   const { t } = useContext(AppContext);
+  const badgeKey = badge
+    ? `projects.badge${badge.charAt(0).toUpperCase()}${badge.slice(1)}`
+    : null;
+  const badgeLabel = badgeKey ? t(badgeKey) : null;
   return (
     <div className="group relative flex h-full flex-col p-6 transition-all duration-300 md:rounded-xl hover:bg-zinc-100 hover:dark:bg-zinc-900">
       {/* =========== TECHNOLOGIES USED =========== */}
@@ -23,19 +27,32 @@ function Project({ title, description, technologies, link, img, onOpen }) {
       </div>
 
       {/* =========== PROJECT TITLE =========== */}
-      <h5 className="font-bold text-lg text-zinc-700 dark:text-zinc-300 mt-4">
-        {title}
-      </h5>
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <h5 className="font-bold text-lg text-zinc-700 dark:text-zinc-300">
+          {title}
+        </h5>
+        {badgeLabel ? (
+          <span
+            className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium ${
+              badge === "personalLive"
+                ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-800/30 dark:text-emerald-400"
+                : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+            }`}
+          >
+            {badgeLabel}
+          </span>
+        ) : null}
+      </div>
 
       {/* =========== PROJECT IMAGE =========== */}
       {img ? (
-        <div className="mt-4 overflow-hidden rounded-lg">
+        <div className="mt-4 overflow-hidden rounded-lg aspect-[16/10] bg-zinc-100 dark:bg-zinc-900">
           <img
             src={img}
             alt={`${title} preview`}
             loading="lazy"
             decoding="async"
-            className="w-full h-auto rounded-lg transition-transform duration-500 group-hover:scale-[1.02]"
+            className="w-full h-full object-cover object-top rounded-lg transition-transform duration-500 group-hover:scale-[1.02]"
           />
         </div>
       ) : null}

@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect, useRef } from "react";
 import { getContent } from "../../data/user_info.js";
 import { AppContext } from "../../context/AppContext.js";
 
@@ -10,12 +10,19 @@ function Contact() {
   const { t, lang } = useContext(AppContext);
   const user_info = getContent(lang);
   const [copied, setCopied] = useState(false);
+  const copyTimer = useRef(null);
+
+  // Clear the "Copied" timer if the component unmounts mid-countdown.
+  useEffect(() => {
+    return () => clearTimeout(copyTimer.current);
+  }, []);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(user_info.main.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard unavailable (e.g. non-HTTPS) — the mailto link still works.
     }

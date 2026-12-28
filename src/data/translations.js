@@ -33,7 +33,7 @@ const translations = {
     "projects.title": "Things I",
     "projects.titleAccent": "Built",
     "projects.intro":
-      "A selection of products and components I have worked on at Netmonk — from the marketing landing page and the native Android app, to UI components reused across many screens.",
+      "A selection of products I have built — from Netmonk's marketing landing page, native Android app, and help center, to DevToolBox, a full-stack workspace with 29 developer tools.",
     "projects.chartsLabel": "Chart components",
     "projects.uiLabel": "Reusable UI components",
     "projects.chartsAria": "Chart component gallery",
@@ -52,11 +52,17 @@ const translations = {
     "projects.viewProject": "View Project",
     "projects.viewDetailsFor": "View details for",
     "projects.openInNewTab": "Open in a new tab",
+    "projects.badgeCompany": "Company",
+    "projects.badgePersonalLive": "Personal Project · Live",
 
     // ----- Project modal -----
     "modal.visitProject": "Visit project",
     "modal.close": "Close detail",
     "modal.previewAlt": "preview",
+    "modal.overview": "Overview",
+    "modal.highlights": "Highlights",
+    "modal.role": "Role",
+    "modal.year": "Year",
 
     // ----- Carousel -----
     "carousel.region": "Component preview",
@@ -110,6 +116,13 @@ const translations = {
     "footer.backToTop": "Go back to top",
     "footer.rights": "All Rights Reserved",
 
+    // ----- Document title & error boundary -----
+    "meta.title": "Rizaldy Fathoni — Frontend & Android Developer",
+    "error.title": "Something went wrong",
+    "error.description":
+      "An unexpected error occurred while rendering this page. Please reload to try again.",
+    "error.reload": "Reload page",
+
     // ----- 404 -----
     "notFound.title": "Page not found",
     "notFound.description":
@@ -147,7 +160,7 @@ const translations = {
     "projects.title": "Yang Pernah Saya",
     "projects.titleAccent": "Bangun",
     "projects.intro":
-      "Sebagian produk dan komponen yang saya kerjakan di Netmonk — mulai dari landing page, aplikasi Android native, sampai komponen UI yang dipakai ulang di banyak halaman.",
+      "Sebagian produk yang saya bangun — mulai dari landing page, aplikasi Android native, dan help center Netmonk, sampai DevToolBox, workspace full-stack berisi 29 developer tools.",
     "projects.chartsLabel": "Komponen chart",
     "projects.uiLabel": "Komponen UI yang dipakai ulang",
     "projects.chartsAria": "Galeri komponen chart",
@@ -166,11 +179,17 @@ const translations = {
     "projects.viewProject": "Lihat Proyek",
     "projects.viewDetailsFor": "Lihat detail proyek",
     "projects.openInNewTab": "Buka di tab baru",
+    "projects.badgeCompany": "Perusahaan",
+    "projects.badgePersonalLive": "Proyek Pribadi · Live",
 
     // ----- Project modal -----
     "modal.visitProject": "Kunjungi proyek",
     "modal.close": "Tutup detail",
     "modal.previewAlt": "pratinjau",
+    "modal.overview": "Ringkasan",
+    "modal.highlights": "Poin utama",
+    "modal.role": "Peran",
+    "modal.year": "Tahun",
 
     // ----- Carousel -----
     "carousel.region": "Pratinjau komponen",
@@ -223,6 +242,13 @@ const translations = {
     // ----- Footer -----
     "footer.backToTop": "Kembali ke atas",
     "footer.rights": "Seluruh Hak Cipta",
+
+    // ----- Document title & error boundary -----
+    "meta.title": "Rizaldy Fathoni — Frontend & Android Developer",
+    "error.title": "Terjadi kesalahan",
+    "error.description":
+      "Terjadi kesalahan tak terduga saat menampilkan halaman ini. Silakan muat ulang untuk mencoba lagi.",
+    "error.reload": "Muat ulang halaman",
 
     // ----- 404 -----
     "notFound.title": "Halaman tidak ditemukan",

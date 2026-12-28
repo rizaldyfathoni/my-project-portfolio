@@ -64,6 +64,7 @@ function Hero() {
                 "React",
                 "Next.js",
                 "TypeScript",
+                "Go",
                 "Kotlin",
                 "Jetpack Compose",
               ].map((tech) => (
@@ -104,7 +105,7 @@ function Hero() {
             <img
               className="rounded-[10%] transform rotate-3"
               src={user_info.main.photo}
-              alt="Rizaldy Fathoni"
+              alt={t("hero.photoAlt")}
               width="480"
               height="480"
               decoding="async"

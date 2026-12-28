@@ -22,98 +22,136 @@ const info = {
 			title: "Netmonk",
             img: 'netmonk-website.webp',
 			description: "Developed a Netmonk landing page using Next.js, Tailwind CSS, and other tools to ensure fast, responsive, and maintainable code. The page is SEO-optimized with modern UI/UX, highlighting Netmonk as a reliable network monitoring solution in Indonesia.",
-            technologies: "NextJs, Tailwind, Eslint, Webpack, Prettier, Jest",
-            link: "https://netmonk.id/"
+            technologies: "Next.js, Tailwind, ESLint, Webpack, Prettier, Jest",
+            link: "https://netmonk.id/",
+            badge: "company",
+            year: "2021 — Now",
+            role: "Frontend Developer",
+            highlights: [
+                "SEO-optimized marketing landing page for Netmonk.id",
+                "Fast, responsive, and maintainable UI with Next.js and Tailwind CSS",
+            ]
 		},
         {
    title: "Netmonk Android App",
             img: 'netmonk.webp',
    description: "Assigned by Netmonk to port the existing web-based network monitoring platform to a native Android application. Rebuilt core features such as dashboards, data tables, charts, and filters with Kotlin and Jetpack Compose, adapting the web UI/UX into mobile-friendly patterns for small screens and touch input while reusing the same backend APIs.",
    technologies: "Kotlin, Jetpack Compose, Android Studio, Firebase, Retrofit",
-            link: ""
+            link: "",
+            badge: "company",
+            year: "2026 — Now",
+            role: "Android Developer",
+            highlights: [
+                "Ported the web monitoring platform to a native Android app",
+                "Rebuilt dashboards, tables, charts, and filters with Jetpack Compose",
+                "Reused the same backend APIs to keep web and mobile data consistent",
+            ]
+  },
+        {
+   title: "DevToolBox",
+            img: 'devtoolbox.png',
+   description: "A full-stack developer workspace bundling 29 browser-first utilities — JSON formatter, regex tester, JWT decoder, mock API generator, and more — into one fast, responsive app. Most tools run entirely client-side for privacy, while the Mock API Generator is backed by a Go and MongoDB API. Quality is enforced with 155 automated tests at 92% coverage, Playwright E2E flows, and GitHub Actions CI.",
+   technologies: "React, Tailwind, Go, MongoDB, Docker, Jest, Playwright",
+            link: "https://dev-works-liard.vercel.app",
+            badge: "personalLive",
+            year: "2025",
+            role: "Full-Stack Developer (Personal Project)",
+            highlights: [
+                "29 browser-first tools across Development, Data, and API & HTTP",
+                "Client-side privacy using Web Crypto, FileReader, and Clipboard APIs",
+                "Go + MongoDB Mock API backend with validation, rate limiting, and security headers",
+                "155 automated tests at 92% coverage, Playwright E2E, and GitHub Actions CI",
+            ]
   },
         {
    title: "Help Center Netmonk",
             img: 'help-center.webp',
 			description: "Developed a responsive and maintainable customer help center using Next.js and Tailwind CSS, featuring searchable docs, manual downloads, and categorized issues to enhance user support.",
-			technologies: "NextJs, Tailwind, Eslint, Webpack, Prettier, Jest",
-            link: "https://netmonk.id/help"
+			technologies: "Next.js, Tailwind, ESLint, Webpack, Prettier, Jest",
+            link: "https://netmonk.id/help",
+            badge: "company",
+            year: "2021 — Now",
+            role: "Frontend Developer",
+            highlights: [
+                "Searchable documentation and categorized support articles",
+                "Manual downloads and issue categories to improve customer support",
+            ]
 		},
         {
 			title: "Split View",
             img: 'split-view.webp',
 			description: "This component divides the display into two sections: a list of data on one side and details of selected data on the other. This approach makes it easier for users to browse and understand information more efficiently without having to navigate pages, thus improving the user experience in accessing and managing data.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
         {
 			title: "One Time Password",
             img: 'one-time-pass.webp',
 			description: "This component is used to verify logins using an OTP code sent to the user's email. It consists of six input boxes for entering the code digits, along with a Verify button to continue the authentication process. It's typically implemented using React with real-time validation and partial email address masking for security.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
         {
 			title: "Input Search Dropdown Tree",
             img: 'input-search-dropdown-tree.webp',
 			description: "This component displays nested data in a searchable dropdown, ideal for hierarchical structures like user groups or categories, making navigation and selection easier.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
 		{
 			title: "Datepicker Component",
             img: 'datepicker.webp',
 			description: "This component is used to select a specific time or date range. It's helpful for users who want to filter and view data based on specific time periods, such as last 1 hour, last 7 days, or a custom date with time.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
 		{
 			title: "Table Tree",
             img: 'table-tree.webp',
 			description: "This component is used to display data in a hierarchical table (tree), where each row can have sub-rows or child nodes. It's suitable for displaying nested data structures such as organizations, product categories, or file directories.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
         {
 			title: "Table",
             img: 'table.webp',
 			description: "This component is used to display data in a flat table format, ideal for lists of data such as servers, network devices, or inventory. The main difference from Table Tree is its non-hierarchical data structure.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
         {
 			title: "Input Dropdown Search",
             img: 'input-dropdown-search.webp',
 			description: "A search component with a dynamic dropdown list that displays results based on user input. Ideal for selecting items from nested data such as groups and subgroups. This component is especially useful in the context of tree tables, simplifying the search for entities within a hierarchical structure.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
         {
 			title: "Activity Log",
             img: 'activity-log.webp',
 			description: "This feature tracks user activity from the moment they log in, including time, module, and actions taken. It features time, module, and action filters for easier searching and analysis.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
         {
 			title: "Device Usage",
             img: 'device-usage.webp',
 			description: "This component displays a donut chart to illustrate device usage. For example, 90 out of 100 units are in use. This visualization allows users to quickly and intuitively understand device usage statistics.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
         {
 			title: "Status Bar",
             img: 'status-bar.webp',
 			description: "This component displays data status or progress visually using bars. It's useful for showing quota usage, resource distribution (such as network, web, server), or other statuses in a concise and easy-to-understand manner.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
         {
 			title: "Dropdown",
             img: 'dropdown.webp',
 			description: "Dropdown components are used to provide action options such as View Details, Edit, and Delete for items in tabular data (e.g., a data tree/hierarchy). They are commonly used to enhance user interfaces in complex data management.",
-			technologies: "React, StyledComponent, Eslint, Prettier, Jest",
+			technologies: "React, Styled Components, ESLint, Prettier, Jest",
             link: ""
 		},
     ],
@@ -192,37 +230,37 @@ const info = {
             title: "Disk Io",
             img: 'disk-io.webp',
             description: "Chart components are built with React and styled-components to streamline development. They are reusable, modular, customizable, and easily integrated with various data sources. Styled-components ensure consistent design, while abstraction of logic improves code efficiency, consistency, and scalability.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Link Utilization",
             img: 'link-utilization.webp',
             description: "Chart components are built with React and styled-components to streamline development. They are reusable, modular, customizable, and easily integrated with various data sources. Styled-components ensure consistent design, while abstraction of logic improves code efficiency, consistency, and scalability.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Response Time",
             img: 'response-time.webp',
             description: "Chart components are built with React and styled-components to streamline development. They are reusable, modular, customizable, and easily integrated with various data sources. Styled-components ensure consistent design, while abstraction of logic improves code efficiency, consistency, and scalability.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Status",
             img: 'status.webp',
             description: "Chart components are built with React and styled-components to streamline development. They are reusable, modular, customizable, and easily integrated with various data sources. Styled-components ensure consistent design, while abstraction of logic improves code efficiency, consistency, and scalability.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Uptime",
             img: 'uptime.webp',
             description: "Chart components are built with React and styled-components to streamline development. They are reusable, modular, customizable, and easily integrated with various data sources. Styled-components ensure consistent design, while abstraction of logic improves code efficiency, consistency, and scalability.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Usage",
             img: 'usage.webp',
             description: "Chart components are built with React and styled-components to streamline development. They are reusable, modular, customizable, and easily integrated with various data sources. Styled-components ensure consistent design, while abstraction of logic improves code efficiency, consistency, and scalability.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
     ],
 
@@ -231,37 +269,37 @@ const info = {
             title: "Some Examples of Use",
             img: '1.webp',
             description: "Here are some examples of components used in website development, such as buttons, input forms, cards, navigation, charts, and data tables. These components are designed to be reused across different parts of a site, speeding up the development process, maintaining a consistent appearance, and simplifying code maintenance.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Some Examples of Use",
             img: '2.webp',
             description: "Here are some examples of components used in website development, such as buttons, input forms, cards, navigation, charts, and data tables. These components are designed to be reused across different parts of a site, speeding up the development process, maintaining a consistent appearance, and simplifying code maintenance.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Some Examples of Use",
             img: '3.webp',
             description: "Here are some examples of components used in website development, such as buttons, input forms, cards, navigation, charts, and data tables. These components are designed to be reused across different parts of a site, speeding up the development process, maintaining a consistent appearance, and simplifying code maintenance.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Some Examples of Use",
             img: '4.webp',
             description: "Here are some examples of components used in website development, such as buttons, input forms, cards, navigation, charts, and data tables. These components are designed to be reused across different parts of a site, speeding up the development process, maintaining a consistent appearance, and simplifying code maintenance.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Some Examples of Use",
             img: '5.webp',
             description: "Here are some examples of components used in website development, such as buttons, input forms, cards, navigation, charts, and data tables. These components are designed to be reused across different parts of a site, speeding up the development process, maintaining a consistent appearance, and simplifying code maintenance.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
         {
             title: "Some Examples of Use",
             img: '6.webp',
             description: "Here are some examples of components used in website development, such as buttons, input forms, cards, navigation, charts, and data tables. These components are designed to be reused across different parts of a site, speeding up the development process, maintaining a consistent appearance, and simplifying code maintenance.",
-            tech: "ReactJs, StyledComponent, Eslint, Prettier, Jest",
+            tech: "React, Styled Components, ESLint, Prettier, Jest",
         },
     ],
 
@@ -288,6 +326,7 @@ const infoId = {
     projects: {
         "Netmonk": "Mengembangkan landing page Netmonk dengan Next.js, Tailwind CSS, dan berbagai tool lain agar kode cepat, responsif, dan mudah dirawat. Halaman ini dioptimalkan untuk SEO dengan UI/UX modern, menampilkan Netmonk sebagai solusi monitoring jaringan yang andal di Indonesia.",
         "Netmonk Android App": "Ditugaskan oleh Netmonk untuk memindahkan platform monitoring jaringan berbasis web ke aplikasi Android native. Membangun ulang fitur inti seperti dashboard, tabel data, chart, dan filter dengan Kotlin dan Jetpack Compose, mengadaptasi UI/UX web menjadi pola ramah mobile untuk layar kecil dan input sentuh, sambil memakai ulang API backend yang sama.",
+        "DevToolBox": "Workspace developer full-stack yang menghimpun 29 utilitas berbasis browser — JSON formatter, regex tester, JWT decoder, mock API generator, dan lainnya — dalam satu aplikasi yang cepat dan responsif. Sebagian besar tool berjalan sepenuhnya di sisi klien demi privasi, sementara Mock API Generator didukung API Go dan MongoDB. Kualitas dijaga dengan 155 automated test pada 92% coverage, Playwright E2E, dan GitHub Actions CI.",
         "Help Center Netmonk": "Mengembangkan pusat bantuan pelanggan yang responsif dan mudah dirawat dengan Next.js dan Tailwind CSS, dilengkapi dokumentasi yang bisa dicari, unduhan manual, dan kategori masalah untuk meningkatkan dukungan pengguna.",
         "Split View": "Komponen ini membagi tampilan menjadi dua bagian: daftar data di satu sisi dan detail data terpilih di sisi lain. Pendekatan ini memudahkan pengguna menelusuri dan memahami informasi dengan lebih efisien tanpa berpindah halaman, sehingga meningkatkan pengalaman pengguna dalam mengakses dan mengelola data.",
         "One Time Password": "Komponen ini dipakai untuk memverifikasi login menggunakan kode OTP yang dikirim ke email pengguna. Terdiri dari enam kotak input untuk memasukkan digit kode, beserta tombol Verify untuk melanjutkan proses autentikasi. Biasanya diimplementasikan dengan React beserta validasi real-time dan penyamaran sebagian alamat email demi keamanan.",
@@ -300,6 +339,39 @@ const infoId = {
         "Device Usage": "Komponen ini menampilkan donut chart untuk menggambarkan penggunaan perangkat. Sebagai contoh, 90 dari 100 unit sedang dipakai. Visualisasi ini memungkinkan pengguna memahami statistik penggunaan perangkat secara cepat dan intuitif.",
         "Status Bar": "Komponen ini menampilkan status atau progres data secara visual menggunakan bar. Berguna untuk menunjukkan penggunaan kuota, distribusi sumber daya (seperti jaringan, web, server), atau status lain secara ringkas dan mudah dipahami.",
         "Dropdown": "Komponen dropdown dipakai untuk menyediakan opsi tindakan seperti View Details, Edit, dan Delete untuk item pada data tabel (mis. data tree/hierarki). Umum dipakai untuk memperkaya antarmuka pada pengelolaan data yang kompleks.",
+    },
+
+    // Detail tambahan per proyek (role, highlights) untuk modal "Detail".
+    projectMeta: {
+        "DevToolBox": {
+            role: "Full-Stack Developer (Proyek Pribadi)",
+            highlights: [
+                "29 tool berbasis browser untuk Development, Data, dan API & HTTP",
+                "Privasi sisi klien memakai Web Crypto, FileReader, dan Clipboard API",
+                "Backend Mock API Go + MongoDB dengan validasi, rate limit, dan security header",
+                "155 automated test pada 92% coverage, Playwright E2E, dan GitHub Actions CI",
+            ],
+        },
+        "Netmonk": {
+            highlights: [
+                "Landing page marketing Netmonk.id yang SEO-optimized",
+                "UI cepat, responsif, dan mudah dirawat dengan Next.js dan Tailwind CSS",
+            ],
+        },
+        "Netmonk Android App": {
+            role: "Android Developer",
+            highlights: [
+                "Memindahkan platform monitoring web ke aplikasi Android native",
+                "Membangun ulang dashboard, tabel, chart, dan filter dengan Jetpack Compose",
+                "Memakai ulang API backend yang sama agar data web dan mobile konsisten",
+            ],
+        },
+        "Help Center Netmonk": {
+            highlights: [
+                "Dokumentasi yang bisa dicari dan artikel bantuan berkategori",
+                "Unduhan manual dan kategori masalah untuk meningkatkan dukungan pelanggan",
+            ],
+        },
     },
 
     // Carousel konten (chart & contoh komponen UI).
@@ -392,10 +464,14 @@ export function getContent(lang) {
             title: infoId.usageExample.title,
             description: infoId.usageExample.description,
         })),
-        projects: info.projects.map((project) => ({
-            ...project,
-            description: infoId.projects[project.title] ?? project.description,
-        })),
+        projects: info.projects.map((project) => {
+            const meta = infoId.projectMeta?.[project.title];
+            return {
+                ...project,
+                ...(meta || {}),
+                description: infoId.projects[project.title] ?? project.description,
+            };
+        }),
         education: info.education.map((edu) => ({
             ...edu,
             ...(infoId.education[edu.school] || {}),

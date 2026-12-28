@@ -8,6 +8,10 @@ function ProjectModal({ project, onClose }) {
   const { t } = useContext(AppContext);
   const panelRef = useRef(null);
   const closeRef = useRef(null);
+  const badgeKey = project.badge
+    ? `projects.badge${project.badge.charAt(0).toUpperCase()}${project.badge.slice(1)}`
+    : null;
+  const badgeLabel = badgeKey ? t(badgeKey) : null;
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -72,12 +76,25 @@ function ProjectModal({ project, onClose }) {
       >
         <div className="flex items-start justify-between gap-4 border-b border-zinc-200 p-5 dark:border-zinc-800">
           <div>
-            <h3
-              id="project-modal-title"
-              className="text-xl font-bold text-zinc-900 dark:text-zinc-100"
-            >
-              {project.title}
-            </h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3
+                id="project-modal-title"
+                className="text-xl font-bold text-zinc-900 dark:text-zinc-100"
+              >
+                {project.title}
+              </h3>
+              {badgeLabel ? (
+                <span
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                    project.badge === "personalLive"
+                      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-800/30 dark:text-emerald-400"
+                      : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                  }`}
+                >
+                  {badgeLabel}
+                </span>
+              ) : null}
+            </div>
             <div className="mt-2 flex flex-wrap gap-2">
               {project.technologies
                 .split(",")
@@ -129,6 +146,63 @@ function ProjectModal({ project, onClose }) {
           <p className="leading-7 text-zinc-600 dark:text-zinc-300">
             {project.description}
           </p>
+
+          {project.role || project.year ? (
+            <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {project.role ? (
+                <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                    {t("modal.role")}
+                  </dt>
+                  <dd className="mt-1 text-sm text-zinc-800 dark:text-zinc-200">
+                    {project.role}
+                  </dd>
+                </div>
+              ) : null}
+              {project.year ? (
+                <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                    {t("modal.year")}
+                  </dt>
+                  <dd className="mt-1 text-sm text-zinc-800 dark:text-zinc-200">
+                    {project.year}
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
+
+          {project.highlights?.length ? (
+            <div className="mt-5">
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                {t("modal.highlights")}
+              </h4>
+              <ul className="mt-2 space-y-2">
+                {project.highlights.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <svg
+                      className="shrink-0 size-4 mt-1 text-red-800 dark:text-red-500"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span className="text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           {project.link ? (
             <a

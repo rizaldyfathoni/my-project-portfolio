@@ -1,11 +1,35 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { AppContext } from "../context/AppContext.js";
 import { FaSadTear } from "react-icons/fa";
-import { useNavigate } from 'react-router-dom';
 
 function NotFound() {
     const { t } = useContext(AppContext);
-    const navigate = useNavigate();
+
+    // 404 pages should not be indexed by search engines.
+    useEffect(() => {
+        const previousTitle = document.title;
+        document.title = `${t("notFound.title")} — Rizaldy Fathoni`;
+
+        const previousRobots = document
+            .querySelector('meta[name="robots"]')
+            ?.getAttribute("content");
+        let robots = document.querySelector('meta[name="robots"]');
+        if (!robots) {
+            robots = document.createElement("meta");
+            robots.setAttribute("name", "robots");
+            document.head.appendChild(robots);
+        }
+        robots.setAttribute("content", "noindex, nofollow");
+
+        return () => {
+            document.title = previousTitle;
+            if (previousRobots != null) {
+                robots.setAttribute("content", previousRobots);
+            } else {
+                robots.remove();
+            }
+        };
+    }, [t]);
 
     return (
         <div className="bg-zinc-50 dark:bg-zinc-900">
@@ -19,9 +43,9 @@ function NotFound() {
                             {t("notFound.description")}
                         </div>
                         <div className='text-center mt-6'>
-                            <button type="button" onClick={() => navigate("/")} className='bg-red-800 hover:bg-red-700 text-white px-6 py-4 rounded-xl'>
+                            <a href="/" className='inline-block bg-red-800 hover:bg-red-700 text-white px-6 py-4 rounded-xl'>
                                 {t("notFound.back")}
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>

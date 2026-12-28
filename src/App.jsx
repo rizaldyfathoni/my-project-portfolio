@@ -4,6 +4,7 @@ import NotFound from './pages/404'
 import { useEffect, useState } from 'react';
 import translations from './data/translations.js';
 import { AppContext } from './context/AppContext.js';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 
 export { AppContext };
 
@@ -29,10 +30,13 @@ function App() {
 		localStorage.setItem("theme", theme);
 	}, [theme]);
 
-	// Sinkronkan atribut lang di <html> supaya screen reader dan
-	// mesin penerjemah tahu bahasa halaman yang sedang aktif.
+	// Sinkronkan atribut lang di <html> dan judul dokumen supaya screen reader,
+	// mesin penerjemah, dan tab browser tahu bahasa halaman yang sedang aktif.
 	useEffect(() => {
 		document.documentElement.lang = lang;
+		document.title =
+			(translations[lang] || translations.en)["meta.title"] ??
+			translations.en["meta.title"];
 		localStorage.setItem("lang", lang);
 	}, [lang]);
 
@@ -53,12 +57,14 @@ function App() {
 
 	return (
 		<AppContext.Provider value={{ theme, switchTheme, lang, switchLang, t }}>
-			<BrowserRouter>
-				<Routes>
-					<Route path="/" element={<Homepage />} />
-					<Route path="*" element={<NotFound />} />
-				</Routes>
-			</BrowserRouter>
+			<ErrorBoundary>
+				<BrowserRouter>
+					<Routes>
+						<Route path="/" element={<Homepage />} />
+						<Route path="*" element={<NotFound />} />
+					</Routes>
+				</BrowserRouter>
+			</ErrorBoundary>
 		</AppContext.Provider>
 	)
 }
