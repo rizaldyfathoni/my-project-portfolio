@@ -96,6 +96,22 @@ const info = {
             ]
   },
         {
+   title: "Design System",
+            img: 'rizaldy-ui.webp',
+   description: "A reusable React design system published as @rizaldyfathoni/ui — 44+ accessible, TypeScript-first components with design tokens, dark mode, and a compiled stylesheet that drops into existing apps without Tailwind setup. Documented with 74 Storybook stories on its own domain, and built to be shared across all of my projects: forms, overlays, tables, kanban, uploads, charts, QR codes, and more.",
+   technologies: "React, TypeScript, Tailwind CSS, Storybook, tsup, Vite",
+            link: "https://ui.rizaldyfathoni.my.id/",
+            badge: "personalLive",
+            year: "2026",
+            role: "Design System Author (Personal Project)",
+            highlights: [
+                "44+ components: buttons, forms, overlays, tables, kanban, uploads, charts, QR code, carousel",
+                "TypeScript-first with ref forwarding, ARIA patterns, keyboard navigation, and focus management",
+                "Design tokens via CSS variables + class-based dark mode; ships precompiled CSS without global preflight",
+                "Documented with 74 Storybook stories and covered by 38 automated tests",
+            ]
+  },
+        {
    title: "Help Center Netmonk",
             img: 'help-center.webp',
 			description: "Developed a responsive and maintainable customer help center using Next.js and Tailwind CSS, featuring searchable docs, manual downloads, and categorized issues to enhance user support.",
@@ -372,6 +388,7 @@ const infoId = {
         "DevToolBox": "Workspace developer full-stack yang menghimpun 29 utilitas berbasis browser — JSON formatter, regex tester, JWT decoder, mock API generator, dan lainnya — dalam satu aplikasi yang cepat dan responsif. Sebagian besar tool berjalan sepenuhnya di sisi klien demi privasi, sementara Mock API Generator didukung API Go dan MongoDB. Kualitas dijaga dengan 155 automated test pada 92% coverage, Playwright E2E, dan GitHub Actions CI.",
         "Jobfinder": "Agregator lowongan kerja & proyek freelance yang mengumpulkan lowongan dari berbagai sumber publik, menyaringnya sesuai profil, lalu memberi skor relevansi beserta alasannya — jadi kamu tahu kenapa sebuah lowongan cocok sebelum melamar. Dilengkapi tracker lamaran (kanban + timeline), kontak referral, draf email lamaran/follow-up otomatis, serta insight per sumber dan skill gap. Berjalan sebagai PWA yang bisa di-install dengan streaming search dan refresh terjadwal lewat GitHub Actions.",
         "Gerobagital": "Website builder mobile-first untuk pelaku usaha kecil (UMKM) yang bisa membuat dan mempublikasikan website bisnis profesional langsung dari HP — tanpa coding, tanpa laptop. Pilih dari 11+ template industri (coffee shop, resto, bakery, bar, es krim, tea house, barbershop, beauty, toko online, jasa), isi data bisnis, menu, foto produk, galeri, testimoni, dan kontak, lalu publish dalam hitungan menit. Dilengkapi generator QR menu digital serta paket gratis dengan upgrade Pro.",
+        "Design System": "Design system React reusable yang dipublikasikan sebagai @rizaldyfathoni/ui — 44+ komponen accessible dan TypeScript-first dengan design tokens, dark mode, serta stylesheet ter-compile yang bisa langsung di-import ke project yang sudah ada tanpa setup Tailwind. Didokumentasikan dengan 74 story Storybook di domain sendiri, dan dirancang untuk dipakai di semua project saya: form, overlay, tabel, kanban, upload, chart, QR code, dan lainnya.",
         "Help Center Netmonk": "Mengembangkan pusat bantuan pelanggan yang responsif dan mudah dirawat dengan Next.js dan Tailwind CSS, dilengkapi dokumentasi yang bisa dicari, unduhan manual, dan kategori masalah untuk meningkatkan dukungan pengguna.",
         "Split View": "Komponen ini membagi tampilan menjadi dua bagian: daftar data di satu sisi dan detail data terpilih di sisi lain. Pendekatan ini memudahkan pengguna menelusuri dan memahami informasi dengan lebih efisien tanpa berpindah halaman, sehingga meningkatkan pengalaman pengguna dalam mengakses dan mengelola data.",
         "One Time Password": "Komponen ini dipakai untuk memverifikasi login menggunakan kode OTP yang dikirim ke email pengguna. Terdiri dari enam kotak input untuk memasukkan digit kode, beserta tombol Verify untuk melanjutkan proses autentikasi. Biasanya diimplementasikan dengan React beserta validasi real-time dan penyamaran sebagian alamat email demi keamanan.",
@@ -413,6 +430,15 @@ const infoId = {
                 "Editor mobile-first: atur menu, produk, galeri, testimoni, jam buka, dan kontak langsung dari HP",
                 "Publish instan ke subdomain yang bisa dibagikan plus generator QR menu digital",
                 "PWA yang bisa di-install dengan paket gratis dan Pro, didukung REST API",
+            ],
+        },
+        "Design System": {
+            role: "Design System Author (Proyek Pribadi)",
+            highlights: [
+                "44+ komponen: button, form, overlay, tabel, kanban, upload, chart, QR code, carousel",
+                "TypeScript-first dengan ref forwarding, pola ARIA, navigasi keyboard, dan manajemen fokus",
+                "Design tokens via CSS variables + dark mode berbasis class; CSS ter-compile tanpa preflight global",
+                "Didokumentasikan dengan 74 story Storybook dan 38 automated test",
             ],
         },
         "Netmonk": {

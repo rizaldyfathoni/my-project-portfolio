@@ -26,6 +26,7 @@ import {
   SiDocker,
   SiPlaywright,
   SiGithubactions,
+  SiStorybook,
 } from "react-icons/si";
 
 // ============ SKILL GROUPS ============
@@ -83,6 +84,7 @@ const skillGroups = [
       { name: "ESLint", icon: SiEslint },
       { name: "Prettier", icon: SiPrettier },
       { name: "Light House", icon: null },
+      { name: "Storybook", icon: SiStorybook },
       { name: "Webpack", icon: SiWebpack },
     ],
   },

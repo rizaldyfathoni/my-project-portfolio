@@ -29,6 +29,10 @@ describe("Projects section", () => {
     expect(screen.getByText("DevToolBox")).toBeInTheDocument();
     expect(screen.getByText("Jobfinder")).toBeInTheDocument();
     expect(screen.getByText("Gerobagital")).toBeInTheDocument();
+    expect(screen.getByText("Design System")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Design System/ })
+    ).toHaveAttribute("href", "https://ui.rizaldyfathoni.my.id/");
     expect(screen.getByText("Netmonk")).toBeInTheDocument();
     expect(screen.getByText("Split View")).toBeInTheDocument();
     expect(screen.queryByText("One Time Password")).not.toBeInTheDocument();
