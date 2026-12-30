@@ -74,12 +74,12 @@ function ProjectModal({ project, onClose }) {
         ref={panelRef}
         className="relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-zinc-200 p-5 dark:border-zinc-800">
-          <div>
+        <div className="flex items-start justify-between gap-4 border-b border-zinc-200 p-4 dark:border-zinc-800 sm:p-5">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3
                 id="project-modal-title"
-                className="text-xl font-bold text-zinc-900 dark:text-zinc-100"
+                className="text-xl font-bold break-words text-zinc-900 dark:text-zinc-100"
               >
                 {project.title}
               </h3>
@@ -133,7 +133,7 @@ function ProjectModal({ project, onClose }) {
           </button>
         </div>
 
-        <div className="overflow-y-auto p-5">
+        <div className="overflow-y-auto p-4 sm:p-5">
           {project.img ? (
             <img
               src={project.img}

@@ -49,7 +49,7 @@ const info = {
   },
         {
    title: "DevToolBox",
-            img: 'devtoolbox.png',
+            img: 'devtoolbox.webp',
    description: "A full-stack developer workspace bundling 29 browser-first utilities — JSON formatter, regex tester, JWT decoder, mock API generator, and more — into one fast, responsive app. Most tools run entirely client-side for privacy, while the Mock API Generator is backed by a Go and MongoDB API. Quality is enforced with 155 automated tests at 92% coverage, Playwright E2E flows, and GitHub Actions CI.",
    technologies: "React, Tailwind, Go, MongoDB, Docker, Jest, Playwright",
             link: "https://dev-works-liard.vercel.app",
@@ -61,6 +61,38 @@ const info = {
                 "Client-side privacy using Web Crypto, FileReader, and Clipboard APIs",
                 "Go + MongoDB Mock API backend with validation, rate limiting, and security headers",
                 "155 automated tests at 92% coverage, Playwright E2E, and GitHub Actions CI",
+            ]
+  },
+        {
+   title: "Jobfinder",
+            img: 'jobfinder.webp',
+   description: "A job & freelance aggregator that pulls openings from multiple public sources, filters them against your profile, and gives each listing a relevance score with the reasons behind it — so you know why a role fits before applying. Includes a kanban + timeline application tracker, referral contacts, auto-generated application and follow-up drafts, and per-source insights with skill gaps. Ships as an installable PWA with streaming search and scheduled refresh via GitHub Actions.",
+   technologies: "React, Tailwind CSS, Vercel, Vercel KV, SSE, PWA, GitHub Actions",
+            link: "https://jobfinder-beta-rose.vercel.app/",
+            badge: "personalLive",
+            year: "2026",
+            role: "Full-Stack Developer (Personal Project)",
+            highlights: [
+                "Aggregates jobs & freelance projects from 10+ sources including Glints, Dealls, Kalibrr, JobStreet, Indeed, and LinkedIn",
+                "Profile-based relevance scoring with transparent match reasons and skill-gap insights",
+                "Application tracker (kanban + timeline), referral contacts, and auto-generated email drafts",
+                "Installable PWA with streaming search (SSE), saved filters, and scheduled refresh via GitHub Actions",
+            ]
+  },
+        {
+   title: "Gerobagital",
+            img: 'gerobagital.webp',
+   description: "A mobile-first website builder for small businesses (UMKM) that lets owners create and publish a professional business website straight from their phone — no coding, no laptop. Pick from 11+ industry templates (coffee shop, restaurant, bakery, bar, ice cream, tea house, barbershop, beauty, online store, services), fill in the business info, menu, product photos, gallery, testimonials, and contact details, then publish in minutes. Also includes a QR digital menu generator and a free tier with a Pro upgrade.",
+   technologies: "React, Vite, PWA, REST API, Vercel",
+            link: "https://gerobagital.vercel.app/",
+            badge: "personalLive",
+            year: "2026",
+            role: "Full-Stack Developer (Personal Project)",
+            highlights: [
+                "11+ ready-to-use templates for cafés, restaurants, bakeries, bars, ice cream, tea houses, barbershops, beauty, online stores, and services",
+                "Mobile-first editor: edit menu, products, gallery, testimonials, business hours, and contact info straight from a phone",
+                "Instant publishing to a shareable subdomain plus a QR digital menu generator",
+                "Installable PWA with a free tier and Pro plan, backed by a REST API",
             ]
   },
         {
@@ -82,77 +114,88 @@ const info = {
             img: 'split-view.webp',
 			description: "This component divides the display into two sections: a list of data on one side and details of selected data on the other. This approach makes it easier for users to browse and understand information more efficiently without having to navigate pages, thus improving the user experience in accessing and managing data.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
         {
 			title: "One Time Password",
             img: 'one-time-pass.webp',
 			description: "This component is used to verify logins using an OTP code sent to the user's email. It consists of six input boxes for entering the code digits, along with a Verify button to continue the authentication process. It's typically implemented using React with real-time validation and partial email address masking for security.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
         {
 			title: "Input Search Dropdown Tree",
             img: 'input-search-dropdown-tree.webp',
 			description: "This component displays nested data in a searchable dropdown, ideal for hierarchical structures like user groups or categories, making navigation and selection easier.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
 		{
 			title: "Datepicker Component",
             img: 'datepicker.webp',
 			description: "This component is used to select a specific time or date range. It's helpful for users who want to filter and view data based on specific time periods, such as last 1 hour, last 7 days, or a custom date with time.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
 		{
 			title: "Table Tree",
             img: 'table-tree.webp',
 			description: "This component is used to display data in a hierarchical table (tree), where each row can have sub-rows or child nodes. It's suitable for displaying nested data structures such as organizations, product categories, or file directories.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
         {
 			title: "Table",
             img: 'table.webp',
 			description: "This component is used to display data in a flat table format, ideal for lists of data such as servers, network devices, or inventory. The main difference from Table Tree is its non-hierarchical data structure.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
         {
 			title: "Input Dropdown Search",
             img: 'input-dropdown-search.webp',
 			description: "A search component with a dynamic dropdown list that displays results based on user input. Ideal for selecting items from nested data such as groups and subgroups. This component is especially useful in the context of tree tables, simplifying the search for entities within a hierarchical structure.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
         {
 			title: "Activity Log",
             img: 'activity-log.webp',
 			description: "This feature tracks user activity from the moment they log in, including time, module, and actions taken. It features time, module, and action filters for easier searching and analysis.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
         {
 			title: "Device Usage",
             img: 'device-usage.webp',
 			description: "This component displays a donut chart to illustrate device usage. For example, 90 out of 100 units are in use. This visualization allows users to quickly and intuitively understand device usage statistics.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
         {
 			title: "Status Bar",
             img: 'status-bar.webp',
 			description: "This component displays data status or progress visually using bars. It's useful for showing quota usage, resource distribution (such as network, web, server), or other statuses in a concise and easy-to-understand manner.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
         {
 			title: "Dropdown",
             img: 'dropdown.webp',
 			description: "Dropdown components are used to provide action options such as View Details, Edit, and Delete for items in tabular data (e.g., a data tree/hierarchy). They are commonly used to enhance user interfaces in complex data management.",
 			technologies: "React, Styled Components, ESLint, Prettier, Jest",
-            link: ""
+            link: "",
+            badge: "company"
 		},
     ],
 
@@ -327,6 +370,8 @@ const infoId = {
         "Netmonk": "Mengembangkan landing page Netmonk dengan Next.js, Tailwind CSS, dan berbagai tool lain agar kode cepat, responsif, dan mudah dirawat. Halaman ini dioptimalkan untuk SEO dengan UI/UX modern, menampilkan Netmonk sebagai solusi monitoring jaringan yang andal di Indonesia.",
         "Netmonk Android App": "Ditugaskan oleh Netmonk untuk memindahkan platform monitoring jaringan berbasis web ke aplikasi Android native. Membangun ulang fitur inti seperti dashboard, tabel data, chart, dan filter dengan Kotlin dan Jetpack Compose, mengadaptasi UI/UX web menjadi pola ramah mobile untuk layar kecil dan input sentuh, sambil memakai ulang API backend yang sama.",
         "DevToolBox": "Workspace developer full-stack yang menghimpun 29 utilitas berbasis browser — JSON formatter, regex tester, JWT decoder, mock API generator, dan lainnya — dalam satu aplikasi yang cepat dan responsif. Sebagian besar tool berjalan sepenuhnya di sisi klien demi privasi, sementara Mock API Generator didukung API Go dan MongoDB. Kualitas dijaga dengan 155 automated test pada 92% coverage, Playwright E2E, dan GitHub Actions CI.",
+        "Jobfinder": "Agregator lowongan kerja & proyek freelance yang mengumpulkan lowongan dari berbagai sumber publik, menyaringnya sesuai profil, lalu memberi skor relevansi beserta alasannya — jadi kamu tahu kenapa sebuah lowongan cocok sebelum melamar. Dilengkapi tracker lamaran (kanban + timeline), kontak referral, draf email lamaran/follow-up otomatis, serta insight per sumber dan skill gap. Berjalan sebagai PWA yang bisa di-install dengan streaming search dan refresh terjadwal lewat GitHub Actions.",
+        "Gerobagital": "Website builder mobile-first untuk pelaku usaha kecil (UMKM) yang bisa membuat dan mempublikasikan website bisnis profesional langsung dari HP — tanpa coding, tanpa laptop. Pilih dari 11+ template industri (coffee shop, resto, bakery, bar, es krim, tea house, barbershop, beauty, toko online, jasa), isi data bisnis, menu, foto produk, galeri, testimoni, dan kontak, lalu publish dalam hitungan menit. Dilengkapi generator QR menu digital serta paket gratis dengan upgrade Pro.",
         "Help Center Netmonk": "Mengembangkan pusat bantuan pelanggan yang responsif dan mudah dirawat dengan Next.js dan Tailwind CSS, dilengkapi dokumentasi yang bisa dicari, unduhan manual, dan kategori masalah untuk meningkatkan dukungan pengguna.",
         "Split View": "Komponen ini membagi tampilan menjadi dua bagian: daftar data di satu sisi dan detail data terpilih di sisi lain. Pendekatan ini memudahkan pengguna menelusuri dan memahami informasi dengan lebih efisien tanpa berpindah halaman, sehingga meningkatkan pengalaman pengguna dalam mengakses dan mengelola data.",
         "One Time Password": "Komponen ini dipakai untuk memverifikasi login menggunakan kode OTP yang dikirim ke email pengguna. Terdiri dari enam kotak input untuk memasukkan digit kode, beserta tombol Verify untuk melanjutkan proses autentikasi. Biasanya diimplementasikan dengan React beserta validasi real-time dan penyamaran sebagian alamat email demi keamanan.",
@@ -350,6 +395,24 @@ const infoId = {
                 "Privasi sisi klien memakai Web Crypto, FileReader, dan Clipboard API",
                 "Backend Mock API Go + MongoDB dengan validasi, rate limit, dan security header",
                 "155 automated test pada 92% coverage, Playwright E2E, dan GitHub Actions CI",
+            ],
+        },
+        "Jobfinder": {
+            role: "Full-Stack Developer (Proyek Pribadi)",
+            highlights: [
+                "Menggabungkan lowongan kerja & proyek freelance dari 10+ sumber termasuk Glints, Dealls, Kalibrr, JobStreet, Indeed, dan LinkedIn",
+                "Skor relevansi berbasis profil dengan alasan kecocokan yang transparan dan insight skill gap",
+                "Tracker lamaran (kanban + timeline), kontak referral, dan draf email lamaran otomatis",
+                "PWA yang bisa di-install dengan streaming search (SSE), filter tersimpan, dan refresh terjadwal via GitHub Actions",
+            ],
+        },
+        "Gerobagital": {
+            role: "Full-Stack Developer (Proyek Pribadi)",
+            highlights: [
+                "11+ template siap pakai untuk kafe, resto, bakery, bar, es krim, tea house, barbershop, beauty, toko online, dan jasa",
+                "Editor mobile-first: atur menu, produk, galeri, testimoni, jam buka, dan kontak langsung dari HP",
+                "Publish instan ke subdomain yang bisa dibagikan plus generator QR menu digital",
+                "PWA yang bisa di-install dengan paket gratis dan Pro, didukung REST API",
             ],
         },
         "Netmonk": {

@@ -25,6 +25,7 @@ import {
   SiMongodb,
   SiDocker,
   SiPlaywright,
+  SiGithubactions,
 } from "react-icons/si";
 
 // ============ SKILL GROUPS ============
@@ -90,6 +91,7 @@ const skillGroups = [
     skills: [
       { name: "Git", icon: FaGitAlt },
       { name: "GitHub", icon: DiGithubAlt },
+      { name: "GitHub Actions", icon: SiGithubactions },
       { name: "GitLab", icon: FaGitlab },
       { name: "Bitbucket", icon: DiBitbucket },
       { name: "Docker", icon: SiDocker },
@@ -105,9 +107,9 @@ const skillGroups = [
 
 function SkillChip({ name, icon: Icon }) {
   return (
-    <span className="inline-flex items-center gap-x-2 py-3 px-3 rounded-xl font-medium bg-red-100 text-red-800 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:bg-red-800/30 dark:text-red-500">
-      {Icon ? <Icon className="shrink-0 text-xl" aria-hidden="true" /> : null}
-      <span className="text-sm">{name}</span>
+    <span className="inline-flex min-w-0 items-center gap-x-1.5 py-2 px-2.5 rounded-xl font-medium bg-red-100 text-red-800 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:bg-red-800/30 dark:text-red-500 sm:gap-x-2 sm:py-3 sm:px-3">
+      {Icon ? <Icon className="shrink-0 text-base sm:text-xl" aria-hidden="true" /> : null}
+      <span className="text-xs leading-snug sm:text-sm">{name}</span>
     </span>
   );
 }
@@ -118,7 +120,7 @@ function Skills() {
   return (
     <section id="skills" className="mx-4 lg:mx-20">
       {/* =========== SKILLS TITLE =========== */}
-      <h4 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white mt-20">
+      <h4 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white mt-14 sm:mt-20">
         {t("skills.title")}{" "}
         <span className="text-red-800 dark:text-red-500">
           {t("skills.titleAccent")}
@@ -135,7 +137,7 @@ function Skills() {
             <h5 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
               {t(group.labelKey)}
             </h5>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3">
               {group.skills.map((skill) => (
                 <SkillChip key={skill.name} name={skill.name} icon={skill.icon} />
               ))}
@@ -145,7 +147,7 @@ function Skills() {
       </div>
 
       {/* =========== HIGHLIGHT: AI-ASSISTED WORKFLOW =========== */}
-      <div className="mt-10 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="mt-10 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60 sm:p-6">
         <h5 className="flex items-center gap-2 text-base font-bold text-zinc-900 dark:text-zinc-100">
           <SiOpenai className="text-xl text-red-800 dark:text-red-500" aria-hidden="true" />
           {t("skills.aiTitle")}

@@ -130,9 +130,9 @@ function EducationAndExperience() {
   return (
     <section
       id="education-and-experience"
-      className="mt-20 mx-4 lg:mx-20"
+      className="mt-14 sm:mt-20 mx-4 lg:mx-20"
     >
-      <h4 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white mb-10">
+      <h4 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white mb-8 sm:mb-10">
         {t("edu.title")}{" "}
         <span className="text-red-800 dark:text-red-500">
           {t("edu.titleAccent")}

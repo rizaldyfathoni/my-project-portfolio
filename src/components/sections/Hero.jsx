@@ -10,7 +10,7 @@ function Hero() {
   return (
     <section
       id="hero"
-      className="pb-28 md:pb-44 pt-24 sm:pt-28 md:pt-32 flex px-6 lg:px-24"
+      className="pb-16 sm:pb-24 md:pb-36 pt-16 sm:pt-24 md:pt-32 flex px-4 sm:px-6 lg:px-24"
     >
       <div className="self-center">
         {/* =========== FOTO MOBILE + TOOLTIP CSS-ONLY =========== */}
@@ -21,6 +21,7 @@ function Hero() {
             alt={t("hero.photoAlt")}
             width="80"
             height="80"
+            fetchpriority="high"
             decoding="async"
           />
           <span
@@ -77,23 +78,23 @@ function Hero() {
               ))}
             </ul>
 
-            <div className="flex flex-wrap items-center gap-2 mt-6">
+            <div className="flex flex-col gap-3 mt-8 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
               <a
                 href="#projects"
-                className="px-6 py-3 rounded-lg border border-black hover:bg-red-800 hover:text-white hover:border-red-800 dark:border-white font-medium transition-all duration-300"
+                className="w-full px-6 py-3 rounded-lg border border-black text-center hover:bg-red-800 hover:text-white hover:border-red-800 dark:border-white font-medium transition-all duration-300 sm:w-auto"
               >
                 {t("hero.viewProjects")}
               </a>
               <a
                 href={user_info.main.resume}
                 download="CV Rizaldy Fathoni.pdf"
-                className="px-6 py-3 rounded-lg bg-red-800 text-white border border-red-800 hover:bg-red-900 hover:border-red-900 font-medium transition-all duration-300"
+                className="w-full px-6 py-3 rounded-lg bg-red-800 text-white text-center border border-red-800 hover:bg-red-900 hover:border-red-900 font-medium transition-all duration-300 sm:w-auto"
               >
                 {t("hero.downloadCv")}
               </a>
               <a
                 href="#contact"
-                className="px-6 py-3 hover:text-red-800 dark:hover:text-red-500 transition-all duration-300 flex gap-3 hover:gap-4"
+                className="w-full px-6 py-3 justify-center hover:text-red-800 dark:hover:text-red-500 transition-all duration-300 flex gap-3 hover:gap-4 sm:w-auto"
               >
                 <span className="self-center font-medium">{t("hero.contact")}</span>
                 <IoIosArrowForward className="self-center" />
@@ -101,13 +102,14 @@ function Hero() {
             </div>
           </div>
 
-          <div className="hidden lg:block w-[480px] self-center">
+          <div className="hidden lg:block lg:w-[340px] xl:w-[480px] shrink-0 self-center">
             <img
               className="rounded-[10%] transform rotate-3"
               src={user_info.main.photo}
               alt={t("hero.photoAlt")}
               width="480"
               height="480"
+              fetchpriority="high"
               decoding="async"
             />
           </div>

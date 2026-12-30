@@ -15,7 +15,7 @@ function Footer() {
   };
 
   return (
-    <footer className="p-4 text-center md:flex md:items-center md:justify-between gap-4">
+    <footer className="p-4 py-6 text-center md:flex md:items-center md:justify-between gap-4">
       {/* =========== USER COPYRIGHT =========== */}
       <p className="text-zinc-600 self-center mt-2 md:mt-0 dark:text-zinc-300 text-sm font-light">
         © {new Date().getFullYear()} {user_info.main.name}. {t("footer.rights")}

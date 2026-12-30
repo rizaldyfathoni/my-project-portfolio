@@ -9,9 +9,9 @@ function Project({ title, description, technologies, link, img, badge, onOpen })
     : null;
   const badgeLabel = badgeKey ? t(badgeKey) : null;
   return (
-    <div className="group relative flex h-full flex-col p-6 transition-all duration-300 md:rounded-xl hover:bg-zinc-100 hover:dark:bg-zinc-900">
+    <div className="group relative flex h-full flex-col p-4 transition-all duration-300 sm:p-6 md:rounded-xl hover:bg-zinc-100 hover:dark:bg-zinc-900">
       {/* =========== TECHNOLOGIES USED =========== */}
-      <div className="flex gap-2 overflow-x-auto py-2">
+      <div className="flex flex-wrap gap-2 py-2">
         {(technologies || "")
           .split(",")
           .map((tech) => tech.trim())
@@ -27,7 +27,7 @@ function Project({ title, description, technologies, link, img, badge, onOpen })
       </div>
 
       {/* =========== PROJECT TITLE =========== */}
-      <div className="mt-4 flex items-start justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <h5 className="font-bold text-lg text-zinc-700 dark:text-zinc-300">
           {title}
         </h5>
@@ -52,6 +52,8 @@ function Project({ title, description, technologies, link, img, badge, onOpen })
             alt={`${title} preview`}
             loading="lazy"
             decoding="async"
+            width="1600"
+            height="1000"
             className="w-full h-full object-cover object-top rounded-lg transition-transform duration-500 group-hover:scale-[1.02]"
           />
         </div>
@@ -64,7 +66,7 @@ function Project({ title, description, technologies, link, img, badge, onOpen })
 
       {/* mt-auto keeps the action row pinned to the bottom of the card even
           when descriptions differ in length. */}
-      <div className="mt-auto flex flex-wrap items-center gap-6 pt-4 text-zinc-600 dark:text-zinc-300 font-medium">
+      <div className="mt-auto flex flex-wrap items-center gap-4 pt-4 text-zinc-600 dark:text-zinc-300 font-medium sm:gap-6">
         {onOpen ? (
           <button
             type="button"

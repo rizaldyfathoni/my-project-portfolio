@@ -17,7 +17,7 @@ function ToggleLanguage() {
         aria-label={label}
         title={label}
         lang={lang === "en" ? "id" : "en"}
-        className="flex h-8 min-w-[2rem] items-center justify-center rounded-lg border border-zinc-300 px-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-500 transition-colors duration-300 hover:border-red-700 hover:text-red-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-red-500 dark:hover:text-red-500"
+        className="flex h-9 min-w-[2.25rem] items-center justify-center rounded-lg border border-zinc-300 px-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-500 transition-colors duration-300 hover:border-red-700 hover:text-red-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-red-500 dark:hover:text-red-500"
       >
         {short}
       </button>

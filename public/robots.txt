@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rizaldyfathoni.dev/sitemap.xml
+Sitemap: https://rizaldyfathoni.my.id/sitemap.xml

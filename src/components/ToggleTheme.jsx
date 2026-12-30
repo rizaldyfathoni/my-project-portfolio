@@ -8,7 +8,7 @@ function ToggleTheme({ switchTheme, label = "Toggle theme" }) {
       <button
         type="button"
         onClick={switchTheme}
-        className="flex items-center justify-center rounded-lg p-1.5 text-xl text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors duration-300"
+        className="flex h-9 w-9 items-center justify-center rounded-lg text-xl text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors duration-300"
         aria-label={label}
         title={label}
       >

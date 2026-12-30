@@ -19,14 +19,19 @@ function withContext(ui) {
 }
 
 describe("Projects section", () => {
-  it("shows the first four projects and filters by search and technology", async () => {
+  it("separates personal and company projects, then filters by search and technology", async () => {
     const user = userEvent.setup();
     withContext(<Projects />);
 
-    // First four projects are visible initially.
-    expect(screen.getByText("Netmonk")).toBeInTheDocument();
+    // Personal projects are always visible; company projects collapse after four.
+    expect(screen.getByText("Personal Projects")).toBeInTheDocument();
+    expect(screen.getByText("Company Projects")).toBeInTheDocument();
     expect(screen.getByText("DevToolBox")).toBeInTheDocument();
-    expect(screen.queryByText("Split View")).not.toBeInTheDocument();
+    expect(screen.getByText("Jobfinder")).toBeInTheDocument();
+    expect(screen.getByText("Gerobagital")).toBeInTheDocument();
+    expect(screen.getByText("Netmonk")).toBeInTheDocument();
+    expect(screen.getByText("Split View")).toBeInTheDocument();
+    expect(screen.queryByText("One Time Password")).not.toBeInTheDocument();
 
     // Search narrows results to the matching project.
     const search = screen.getByLabelText("Search projects");

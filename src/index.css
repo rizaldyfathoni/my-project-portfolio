@@ -57,6 +57,16 @@ main[tabindex="-1"]:focus {
   }
 }
 
+/* Hide scrollbar on horizontal nav/tab rows while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 8px;

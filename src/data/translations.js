@@ -54,6 +54,8 @@ const translations = {
     "projects.openInNewTab": "Open in a new tab",
     "projects.badgeCompany": "Company",
     "projects.badgePersonalLive": "Personal Project · Live",
+    "projects.personalGroup": "Personal Projects",
+    "projects.companyGroup": "Company Projects",
 
     // ----- Project modal -----
     "modal.visitProject": "Visit project",
@@ -181,6 +183,8 @@ const translations = {
     "projects.openInNewTab": "Buka di tab baru",
     "projects.badgeCompany": "Perusahaan",
     "projects.badgePersonalLive": "Proyek Pribadi · Live",
+    "projects.personalGroup": "Proyek Pribadi",
+    "projects.companyGroup": "Proyek Kantor",
 
     // ----- Project modal -----
     "modal.visitProject": "Kunjungi proyek",

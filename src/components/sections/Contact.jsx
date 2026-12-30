@@ -29,9 +29,9 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="mt-16 pt-12 px-6 lg:px-24">
+    <section id="contact" className="mt-16 pt-10 px-4 sm:px-6 sm:pt-12 lg:px-24">
       {/* =========== TITLE =========== */}
-      <h4 className="text-5xl font-bold text-zinc-900 dark:text-zinc-100">
+      <h4 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-zinc-100">
         {t("contact.title")}
         <span className="text-red-800 dark:text-red-500">
           {t("contact.titleAccent")}
@@ -39,12 +39,12 @@ function Contact() {
       </h4>
 
       {/* =========== DESCCRIPTION =========== */}
-      <p className="mt-8 leading-7 text-base text-zinc-600 dark:text-zinc-300 font-light">
+      <p className="mt-6 sm:mt-8 leading-7 text-base text-zinc-600 dark:text-zinc-300 font-light">
         {user_info.contact.description}
       </p>
 
       {/* =========== LINKS =========== */}
-      <div className="mt-12">
+      <div className="mt-8 sm:mt-12">
         <a
           href={user_info.socials.github}
           className="flex gap-4 text-zinc-600 dark:text-zinc-300 hover:dark:text-zinc-300 hover:text-zinc-700 transition-all duration-300 mt-4"
@@ -78,7 +78,7 @@ function Contact() {
         </a>
       </div>
 
-      <hr className="mt-6 w-72 border dark:border-zinc-800" />
+      <hr className="mt-6 w-full border dark:border-zinc-800 sm:w-72" />
 
       {/* =========== EMAIL =========== */}
       <div className="flex flex-wrap items-center gap-3 mt-6">
@@ -93,7 +93,7 @@ function Contact() {
           type="button"
           onClick={copyEmail}
           aria-label={t("contact.copyAria")}
-          className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-red-700 hover:text-red-800 dark:hover:border-red-500 dark:hover:text-red-500 transition-colors duration-200"
+          className="flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-red-700 hover:text-red-800 dark:hover:border-red-500 dark:hover:text-red-500 transition-colors duration-200"
         >
           {copied ? (
             <>

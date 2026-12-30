@@ -13,6 +13,8 @@ module.exports = {
   plugins: ['react-refresh'],
   rules: {
     "react/prop-types": "off",
+    // React 18 types do not know the lowercase HTML attribute yet.
+    "react/no-unknown-property": ["error", { ignore: ["fetchpriority"] }],
     'react-refresh/only-export-components': [
       'warn',
       { allowConstantExport: true },

@@ -54,9 +54,32 @@ function Projects() {
   }, [projects, query, activeTech]);
 
   const isFiltering = query.trim() !== "" || activeTech !== "All";
-  const hiddenCount = Math.max(filtered.length - INITIAL_COUNT, 0);
-  const visibleProjects =
-    seeAll || isFiltering ? filtered : filtered.slice(0, INITIAL_COUNT);
+  const isPersonal = (project) =>
+    project.badge === "personalLive" || project.badge === "personal";
+
+  const personalProjects = filtered.filter(isPersonal);
+  const companyProjects = filtered.filter((project) => !isPersonal(project));
+
+  const hiddenCompanyCount = isFiltering
+    ? 0
+    : Math.max(companyProjects.length - INITIAL_COUNT, 0);
+  const visibleCompanyProjects =
+    seeAll || isFiltering
+      ? companyProjects
+      : companyProjects.slice(0, INITIAL_COUNT);
+
+  const renderProject = (project, index) => (
+    <Project
+      key={`${project.title}-${index}`}
+      title={project.title}
+      description={project.description}
+      technologies={project.technologies}
+      link={project.link}
+      img={project.img}
+      badge={project.badge}
+      onOpen={() => setSelected(project)}
+    />
+  );
 
   // Trim the chip row so it does not turn into a wall of tags.
   // The active technology is always kept visible, even beyond the limit.
@@ -78,7 +101,7 @@ function Projects() {
   };
 
   return (
-    <section id="projects" className="lg:px-16">
+    <section id="projects" className="px-4 sm:px-6 lg:px-16">
       <h4 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white mb-2">
         {t("projects.title")}{" "}
         <span className="text-red-800 dark:text-red-500">
@@ -90,7 +113,7 @@ function Projects() {
       </p>
 
       {/* =========== CAROUSEL ROW =========== */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10">
         <div>
           <h5 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400 mb-3">
             {t("projects.chartsLabel")}
@@ -183,34 +206,53 @@ function Projects() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12 mt-8 items-stretch">
-          {visibleProjects.map((project, index) => (
-            <Project
-              key={`${project.title}-${index}`}
-              title={project.title}
-              description={project.description}
-              technologies={project.technologies}
-              link={project.link}
-              img={project.img}
-              badge={project.badge}
-              onOpen={() => setSelected(project)}
-            />
-          ))}
-        </div>
-      )}
+        <div className="mt-10 space-y-14">
+          {personalProjects.length > 0 && (
+            <div>
+              <div className="flex items-baseline justify-between gap-3 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+                <h5 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                  {t("projects.personalGroup")}
+                </h5>
+                <span className="text-sm text-zinc-500 dark:text-zinc-400">
+                  {personalProjects.length}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 md:gap-12 mt-8 items-stretch">
+                {personalProjects.map(renderProject)}
+              </div>
+            </div>
+          )}
 
-      {hiddenCount > 0 && !isFiltering && (
-        <div className="flex justify-center mt-10">
-          <button
-            type="button"
-            onClick={() => setSeeAll((prev) => !prev)}
-            aria-expanded={seeAll}
-            className="w-full max-w-xs sm:max-w-sm px-8 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium hover:bg-red-800 hover:text-white hover:border-red-800 dark:hover:bg-red-800 dark:hover:border-red-800 transition-all duration-300"
-          >
-            {seeAll
-              ? t("projects.showLess")
-              : `${t("projects.showAll")} (${hiddenCount} ${t("projects.more")})`}
-          </button>
+          {companyProjects.length > 0 && (
+            <div>
+              <div className="flex items-baseline justify-between gap-3 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+                <h5 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                  {t("projects.companyGroup")}
+                </h5>
+                <span className="text-sm text-zinc-500 dark:text-zinc-400">
+                  {companyProjects.length}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 md:gap-12 mt-8 items-stretch">
+                {visibleCompanyProjects.map(renderProject)}
+              </div>
+
+              {hiddenCompanyCount > 0 && (
+                <div className="flex justify-center mt-10">
+                  <button
+                    type="button"
+                    onClick={() => setSeeAll((prev) => !prev)}
+                    aria-expanded={seeAll}
+                    className="w-full max-w-xs sm:max-w-sm px-8 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium hover:bg-red-800 hover:text-white hover:border-red-800 dark:hover:bg-red-800 dark:hover:border-red-800 transition-all duration-300"
+                  >
+                    {seeAll
+                      ? t("projects.showLess")
+                      : `${t("projects.showAll")} (${hiddenCompanyCount} ${t("projects.more")})`}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
 

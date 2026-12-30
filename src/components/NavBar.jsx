@@ -57,8 +57,8 @@ function NavBar() {
       }`}
       aria-label={t("nav.home")}
     >
-      <div className="flex items-center justify-between gap-2 px-4 py-3">
-        <ul className="flex items-center gap-1 overflow-x-auto text-sm">
+      <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3">
+        <ul className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto text-sm no-scrollbar sm:gap-1">
           {navItems.map((item) => {
             const isActive = active === item.href.slice(1);
             return (
@@ -66,7 +66,7 @@ function NavBar() {
                 <a
                   href={item.href}
                   aria-current={isActive ? "true" : undefined}
-                  className={`inline-block whitespace-nowrap px-3 py-1.5 rounded-lg font-medium transition-colors duration-200 ${
+                  className={`inline-block whitespace-nowrap px-2.5 py-2 rounded-lg font-medium transition-colors duration-200 sm:px-3 sm:py-1.5 ${
                     isActive
                       ? "bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500"
                       : "text-zinc-600 hover:text-red-800 dark:text-zinc-400 dark:hover:text-red-500"
@@ -79,7 +79,7 @@ function NavBar() {
           })}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           <ToggleLanguage />
           <ToggleTheme switchTheme={switchTheme} label={t("nav.toggleTheme")} />
         </div>
