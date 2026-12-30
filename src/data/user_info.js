@@ -52,7 +52,7 @@ const info = {
             img: 'devtoolbox.webp',
    description: "A full-stack developer workspace bundling 29 browser-first utilities — JSON formatter, regex tester, JWT decoder, mock API generator, and more — into one fast, responsive app. Most tools run entirely client-side for privacy, while the Mock API Generator is backed by a Go and MongoDB API. Quality is enforced with 155 automated tests at 92% coverage, Playwright E2E flows, and GitHub Actions CI.",
    technologies: "React, Tailwind, Go, MongoDB, Docker, Jest, Playwright",
-            link: "https://dev-works-liard.vercel.app",
+            link: "https://devtoolbox.rizaldyfathoni.my.id/",
             badge: "personalLive",
             year: "2025",
             role: "Full-Stack Developer (Personal Project)",
