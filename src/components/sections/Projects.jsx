@@ -76,6 +76,8 @@ function Projects() {
       technologies={project.technologies}
       link={project.link}
       img={project.img}
+      images={project.images}
+      portrait={project.portrait}
       badge={project.badge}
       onOpen={() => setSelected(project)}
     />

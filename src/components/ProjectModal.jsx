@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AppContext } from "../context/AppContext.js";
 
@@ -6,12 +6,28 @@ import { AppContext } from "../context/AppContext.js";
 // Handles Escape, backdrop click, a simple focus trap, and scroll lock.
 function ProjectModal({ project, onClose }) {
   const { t } = useContext(AppContext);
+  const [zoomed, setZoomed] = useState(null);
   const panelRef = useRef(null);
   const closeRef = useRef(null);
+  const lightboxRef = useRef(null);
+  const lightboxCloseRef = useRef(null);
+  const zoomTriggerRef = useRef(null);
+  const zoomedRef = useRef(null);
+  zoomedRef.current = zoomed;
   const badgeKey = project.badge
     ? `projects.badge${project.badge.charAt(0).toUpperCase()}${project.badge.slice(1)}`
     : null;
   const badgeLabel = badgeKey ? t(badgeKey) : null;
+  const gallery = (project.images || []).map((item) =>
+    typeof item === "string" ? { src: item, captionKey: null } : item
+  );
+  const captionFor = (item, index) =>
+    item.captionKey ? t(item.captionKey) : `${t("modal.previewAlt")} ${index + 1}`;
+
+  const closeZoom = useCallback(() => {
+    setZoomed(null);
+    zoomTriggerRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -23,14 +39,20 @@ function ProjectModal({ project, onClose }) {
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        if (zoomedRef.current !== null) {
+          closeZoom();
+          return;
+        }
         onClose();
         return;
       }
 
-      if (event.key !== "Tab" || !panelRef.current) return;
+      const container =
+        zoomedRef.current !== null ? lightboxRef.current : panelRef.current;
+      if (event.key !== "Tab" || !container) return;
 
-      // Focus trap: Tab must not escape the modal.
-      const focusables = panelRef.current.querySelectorAll(
+      // Focus trap: Tab must not escape the modal (or the image lightbox).
+      const focusables = container.querySelectorAll(
         'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
       );
       if (focusables.length === 0) return;
@@ -54,7 +76,11 @@ function ProjectModal({ project, onClose }) {
       document.removeEventListener("keydown", onKeyDown);
       if (previousActive instanceof HTMLElement) previousActive.focus();
     };
-  }, [onClose]);
+  }, [onClose, closeZoom]);
+
+  useEffect(() => {
+    if (zoomed !== null) lightboxCloseRef.current?.focus();
+  }, [zoomed]);
 
   return createPortal(
     <div
@@ -134,7 +160,41 @@ function ProjectModal({ project, onClose }) {
         </div>
 
         <div className="overflow-y-auto p-4 sm:p-5">
-          {project.img ? (
+          {gallery.length ? (
+            <div className="mb-5">
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                {t("modal.screenshots")}
+              </h4>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                {gallery.map((item, index) => (
+                  <figure key={item.src} className="min-w-0">
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        zoomTriggerRef.current = event.currentTarget;
+                        setZoomed(index);
+                      }}
+                      aria-label={`${t("modal.zoomImage")}: ${captionFor(item, index)}`}
+                      className="group relative block w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-red-700 dark:focus:ring-red-500"
+                    >
+                      <img
+                        src={item.src}
+                        alt={`${project.title} — ${captionFor(item, index)}`}
+                        loading="lazy"
+                        decoding="async"
+                        width="720"
+                        height="1280"
+                        className="w-full aspect-[9/16] object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 py-1.5 text-left text-[11px] font-medium text-white">
+                        {captionFor(item, index)}
+                      </span>
+                    </button>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ) : project.img ? (
             <img
               src={project.img}
               alt={`${project.title} ${t("modal.previewAlt")}`}
@@ -229,6 +289,44 @@ function ProjectModal({ project, onClose }) {
           ) : null}
         </div>
       </div>
+
+      {zoomed !== null && gallery[zoomed] ? (
+        <div
+          ref={lightboxRef}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} — ${captionFor(gallery[zoomed], zoomed)}`}
+          onClick={closeZoom}
+        >
+          <img
+            src={gallery[zoomed].src}
+            alt={`${project.title} — ${captionFor(gallery[zoomed], zoomed)}`}
+            className="max-h-[92vh] max-w-full rounded-lg object-contain"
+            onClick={(event) => event.stopPropagation()}
+          />
+          <button
+            ref={lightboxCloseRef}
+            type="button"
+            onClick={closeZoom}
+            aria-label={t("modal.closeZoom")}
+            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 transition-colors"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      ) : null}
     </div>,
     document.body
   );

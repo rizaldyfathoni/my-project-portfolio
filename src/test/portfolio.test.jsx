@@ -34,6 +34,8 @@ describe("Projects section", () => {
       screen.getByRole("link", { name: /Design System/ })
     ).toHaveAttribute("href", "https://ui.rizaldyfathoni.my.id/");
     expect(screen.getByText("Netmonk")).toBeInTheDocument();
+    expect(screen.getByText("Netmonk Android App")).toBeInTheDocument();
+    expect(screen.getByText("2 screenshots")).toBeInTheDocument();
     expect(screen.getByText("Split View")).toBeInTheDocument();
     expect(screen.queryByText("One Time Password")).not.toBeInTheDocument();
 
@@ -75,6 +77,49 @@ describe("ProjectModal accessibility", () => {
     expect(link).toHaveFocus();
     fireEvent.keyDown(document, { key: "Tab" });
     expect(closeButton).toHaveFocus();
+  });
+
+  it("renders the screenshot gallery and opens a zoom lightbox that Escape closes first", () => {
+    const onClose = vi.fn();
+    const project = {
+      title: "Netmonk Android App",
+      description: "Native Android app.",
+      technologies: "Kotlin, Jetpack Compose",
+      images: [
+        { src: "dashboard.webp", captionKey: "modal.screenshotDashboard" },
+        { src: "login.webp", captionKey: "modal.screenshotLogin" },
+      ],
+    };
+
+    withContext(<ProjectModal project={project} onClose={onClose} />);
+
+    expect(
+      screen.getByRole("img", { name: "Netmonk Android App — Dashboard" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Netmonk Android App — Login Page" })
+    ).toBeInTheDocument();
+
+    const trigger = screen.getByRole("button", {
+      name: "Zoom image: Dashboard",
+    });
+    fireEvent.click(trigger);
+
+    const zoomClose = screen.getByRole("button", {
+      name: "Close image preview",
+    });
+    expect(zoomClose).toHaveFocus();
+
+    // Escape closes the lightbox first, leaving the project modal open.
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(
+      screen.queryByRole("button", { name: "Close image preview" })
+    ).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(trigger).toHaveFocus();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
 

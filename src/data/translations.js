@@ -56,6 +56,7 @@ const translations = {
     "projects.badgePersonalLive": "Personal Project · Live",
     "projects.personalGroup": "Personal Projects",
     "projects.companyGroup": "Company Projects",
+    "projects.screenshots": "screenshots",
 
     // ----- Project modal -----
     "modal.visitProject": "Visit project",
@@ -65,6 +66,11 @@ const translations = {
     "modal.highlights": "Highlights",
     "modal.role": "Role",
     "modal.year": "Year",
+    "modal.screenshots": "Screenshots",
+    "modal.screenshotDashboard": "Dashboard",
+    "modal.screenshotLogin": "Login Page",
+    "modal.zoomImage": "Zoom image",
+    "modal.closeZoom": "Close image preview",
 
     // ----- Carousel -----
     "carousel.region": "Component preview",
@@ -185,6 +191,7 @@ const translations = {
     "projects.badgePersonalLive": "Proyek Pribadi · Live",
     "projects.personalGroup": "Proyek Pribadi",
     "projects.companyGroup": "Proyek Kantor",
+    "projects.screenshots": "screenshot",
 
     // ----- Project modal -----
     "modal.visitProject": "Kunjungi proyek",
@@ -194,6 +201,11 @@ const translations = {
     "modal.highlights": "Poin utama",
     "modal.role": "Peran",
     "modal.year": "Tahun",
+    "modal.screenshots": "Tangkapan layar",
+    "modal.screenshotDashboard": "Dashboard",
+    "modal.screenshotLogin": "Halaman Login",
+    "modal.zoomImage": "Perbesar gambar",
+    "modal.closeZoom": "Tutup pratinjau gambar",
 
     // ----- Carousel -----
     "carousel.region": "Pratinjau komponen",

@@ -34,7 +34,8 @@ const info = {
 		},
         {
    title: "Netmonk Android App",
-            img: 'netmonk.webp',
+            img: 'netmonk-android-dashboard.webp',
+            portrait: true,
    description: "Assigned by Netmonk to port the existing web-based network monitoring platform to a native Android application. Rebuilt core features such as dashboards, data tables, charts, and filters with Kotlin and Jetpack Compose, adapting the web UI/UX into mobile-friendly patterns for small screens and touch input while reusing the same backend APIs.",
    technologies: "Kotlin, Jetpack Compose, Android Studio, Firebase, Retrofit",
             link: "",
@@ -45,6 +46,10 @@ const info = {
                 "Ported the web monitoring platform to a native Android app",
                 "Rebuilt dashboards, tables, charts, and filters with Jetpack Compose",
                 "Reused the same backend APIs to keep web and mobile data consistent",
+            ],
+            images: [
+                { src: "netmonk-android-dashboard.webp", captionKey: "modal.screenshotDashboard" },
+                { src: "netmonk-android-login.webp", captionKey: "modal.screenshotLogin" },
             ]
   },
         {

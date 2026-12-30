@@ -2,8 +2,9 @@ import { useContext } from "react";
 import { AppContext } from "../context/AppContext.js";
 import { CiLink } from "react-icons/ci";
 
-function Project({ title, description, technologies, link, img, badge, onOpen }) {
+function Project({ title, description, technologies, link, img, images, portrait, badge, onOpen }) {
   const { t } = useContext(AppContext);
+  const screenshotCount = images?.length ?? 0;
   const badgeKey = badge
     ? `projects.badge${badge.charAt(0).toUpperCase()}${badge.slice(1)}`
     : null;
@@ -46,16 +47,33 @@ function Project({ title, description, technologies, link, img, badge, onOpen })
 
       {/* =========== PROJECT IMAGE =========== */}
       {img ? (
-        <div className="mt-4 overflow-hidden rounded-lg aspect-[16/10] bg-zinc-100 dark:bg-zinc-900">
+        <div className="relative mt-4 overflow-hidden rounded-lg aspect-[16/10] bg-zinc-100 dark:bg-zinc-900">
+          {portrait ? (
+            <img
+              src={img}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl opacity-70"
+            />
+          ) : null}
           <img
             src={img}
             alt={`${title} preview`}
             loading="lazy"
             decoding="async"
-            width="1600"
-            height="1000"
-            className="w-full h-full object-cover object-top rounded-lg transition-transform duration-500 group-hover:scale-[1.02]"
+            width={portrait ? "720" : "1600"}
+            height={portrait ? "1280" : "1000"}
+            className={
+              portrait
+                ? "relative z-10 h-full w-full object-contain object-top p-2 rounded-lg transition-transform duration-500 group-hover:scale-[1.02]"
+                : "w-full h-full object-cover object-top rounded-lg transition-transform duration-500 group-hover:scale-[1.02]"
+            }
           />
+          {screenshotCount > 1 ? (
+            <span className="absolute right-2 top-2 z-20 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+              {screenshotCount} {t("projects.screenshots")}
+            </span>
+          ) : null}
         </div>
       ) : null}
 
