@@ -2,7 +2,7 @@
 
 Personal portfolio & project showcase of **Rizaldy Fathoni**, Frontend & Android Developer at Netmonk by Telkom Indonesia.
 
-🌐 **Live:** https://rizaldyfathoni.my.id
+🌐 **Live:** https://www.rizaldyfathoni.my.id
 
 ![Portfolio preview](./public/og-image.png)
 
